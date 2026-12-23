@@ -33,6 +33,10 @@ function makeButtons(buttons) {
     }	
 }
 
+function resultViewUpdate(newResult){
+    resultViewContainer.textContent = newResult;
+}
+
 let initResultView = "0000";
 
 let firstNum;
@@ -48,4 +52,4 @@ let buttonsSymbols = [
     "=", "CLEAR",
 ];
 makeButtons(buttonsSymbols);
-resultViewContainer.textContent = initResultView;
+resultViewUpdate(initResultView);
