@@ -30,6 +30,9 @@ function makeButtons(buttons) {
 	let btn = document.createElement("button");
 	btn.textContent = buttonSymbol;
 	globalButtonsContainer.appendChild(btn);
+	if (Boolean(Number(buttonSymbol))) {
+	    btn.classList.add("number-button");
+	}
     }	
 }
 
