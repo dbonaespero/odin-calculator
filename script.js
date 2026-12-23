@@ -55,7 +55,7 @@ function handleNumberButtonClick(linkToNumBtnElem) {
 }
 
 function handleButtonsClick(event) {
-    if (event.target.classList.contains("number-button") {
+    if (event.target.classList.contains("number-button")) {
 	handleNumberButtonClick(event);
     }
 }
