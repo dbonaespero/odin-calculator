@@ -33,11 +33,14 @@ function makeButtons(buttons) {
     }	
 }
 
+let initResultView = "0000";
+
 let firstNum;
 let secondNum;
 let operator;
 
 let buttonsContainer = document.querySelector(".buttons-container");
+let resultViewContainer = document.querySelector(".result-view-container");
 
 let buttonsSymbols = [
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
@@ -45,3 +48,4 @@ let buttonsSymbols = [
     "=", "CLEAR",
 ];
 makeButtons(buttonsSymbols);
+resultViewContainer.textContent = initResultView;
