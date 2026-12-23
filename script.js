@@ -48,6 +48,10 @@ function updateNum(which, newVal) {
     }
 }
 
+function handleButtonsClick(event) {
+    return;
+}
+
 let globalInitResultView = "0000";
 
 let globalFirstNum = null;
@@ -64,3 +68,4 @@ let globalButtonsSymbols = [
 ];
 makeButtons(globalButtonsSymbols);
 updateViewResult(globalInitResultView);
+globalButtonsContainer.addEventListener("click", handleButtonsClick);
