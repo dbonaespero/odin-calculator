@@ -25,6 +25,23 @@ function operate(op, a, b) {
     return res;
 }
 
+function makeButtons(buttons) {
+    for (let buttonSymbol of buttons) {
+	let btn = document.createElement("button");
+	btn.textContent = buttonSymbol;
+	buttonsContainer.appendChild(btn);
+    }	
+}
+
 let firstNum;
 let secondNum;
 let operator;
+
+let buttonsContainer = document.querySelector(".buttons-container");
+
+let buttonsSymbols = [
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+    "+", "-", "*", "/",
+    "=", "CLEAR",
+];
+makeButtons(buttonsSymbols);
