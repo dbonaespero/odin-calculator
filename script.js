@@ -33,7 +33,7 @@ function makeButtons(buttons) {
     }	
 }
 
-function resultViewUpdate(newResult){
+function updateViewResult(newResult){
     globalResultViewContainer.textContent = newResult;
 }
 
@@ -63,4 +63,4 @@ let globalButtonsSymbols = [
     "=", "CLEAR",
 ];
 makeButtons(globalButtonsSymbols);
-resultViewUpdate(globalInitResultView);
+updateViewResult(globalInitResultView);
