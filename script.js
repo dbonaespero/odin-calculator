@@ -51,8 +51,13 @@ function updateNum(which, newVal) {
     }
 }
 
+function handleNumberButtonClick(linkToNumBtnElem) {
+}
+
 function handleButtonsClick(event) {
-    return;
+    if (event.target.classList.contains("number-button") {
+	handleNumberButtonClick(event);
+    }
 }
 
 let globalInitResultView = "0000";
