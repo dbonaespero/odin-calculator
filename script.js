@@ -29,27 +29,38 @@ function makeButtons(buttons) {
     for (let buttonSymbol of buttons) {
 	let btn = document.createElement("button");
 	btn.textContent = buttonSymbol;
-	buttonsContainer.appendChild(btn);
+	globalButtonsContainer.appendChild(btn);
     }	
 }
 
 function resultViewUpdate(newResult){
-    resultViewContainer.textContent = newResult;
+    globalResultViewContainer.textContent = newResult;
 }
 
-let initResultView = "0000";
+function updateNum(which, newVal) {
+    switch(which) {
+    case 1:
+	globalFirstNum = newVal;
+	break;
+    case 2:
+	globalSecondNum = newVal;
+	break;
+    }
+}
 
-let firstNum;
-let secondNum;
-let operator;
+let globalInitResultView = "0000";
 
-let buttonsContainer = document.querySelector(".buttons-container");
-let resultViewContainer = document.querySelector(".result-view-container");
+let globalFirstNum = null;
+let globalSecondNum = null;
+let globalOperator = null;
 
-let buttonsSymbols = [
+let globalButtonsContainer = document.querySelector(".buttons-container");
+let globalResultViewContainer = document.querySelector(".result-view-container");
+
+let globalButtonsSymbols = [
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
     "+", "-", "*", "/",
     "=", "CLEAR",
 ];
-makeButtons(buttonsSymbols);
-resultViewUpdate(initResultView);
+makeButtons(globalButtonsSymbols);
+resultViewUpdate(globalInitResultView);
