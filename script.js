@@ -40,6 +40,13 @@ function updateViewResult(newResult){
     globalResultViewContainer.textContent = newResult;
 }
 
+function clearView() {
+    globalFirstNum = null;
+    globalSecondNum = null;
+    globalOperator = null;
+    updateViewResult(globalInitResultView);
+}
+
 function handleNumberButtonClick(e) {
     let num = Number(e.target.textContent);
     if (globalFirstNum === null) {
@@ -75,5 +82,5 @@ let globalButtonsSymbols = [
 ];
 
 makeButtons(globalButtonsSymbols);
-updateViewResult(globalInitResultView);
+clearView();
 globalButtonsContainer.addEventListener("click", handleButtonsClick);
