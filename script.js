@@ -57,7 +57,11 @@ function clearView() {
 }
 
 function makeRegularView() {
-    updateViewResult(`${globalFirstNum} ${globalOperator} ${globalSecondNum}`);
+    let resView =
+	`${globalFirstNum ? globalFirstNum : ""}` +
+	`${globalOperator ? globalOperator : ""}` +
+	`${globalSecondNum ? globalSecondNum : ""}`;
+    updateViewResult(resView);
 }
 
 function handleNumberButtonClick(e) {
