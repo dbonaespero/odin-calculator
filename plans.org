@@ -1,0 +1,35 @@
+* what I have done
+** functions
+*** pure
+- add
+- subtract
+- multiply
+- divide
+- operate
+*** impure
+some of them mutate global variable, have deals with both view and model - pretty shitty
+- makeButtons
+- updateViewResult
+- clear
+- makeRegularView
+- handleNumberButtonClick
+- handleOpClick
+- handleEvalClick
+- handleButtonsClick
+** variables
+all of them - global
+- globalInitResultView - good
+- globalFirstNum - idk
+- globalSecondNum - idk
+- globalOperator - idk
+- globalButtonsContainer - idk
+- globalResultViewContainer - idk
+- globalClearText - good
+- globalButtonsSymbols - good
+** global actions
+- make html-buttons via makeButtons
+- make init state displaying
+- register event listener for click events
+* what I have not done yet
+- comfortable GUI
+* what I have to do
