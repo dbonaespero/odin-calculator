@@ -77,11 +77,14 @@ let globalOperator = null;
 let globalButtonsContainer = document.querySelector(".buttons-container");
 let globalResultViewContainer = document.querySelector(".result-view-container");
 
+let globalClearText = "CLEAR";
+
 let globalButtonsSymbols = [
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
     "+", "-", "*", "/",
-    "=", "CLEAR",
+    "=", globalClearText,
 ];
+
 makeButtons(globalButtonsSymbols);
 updateViewResult(globalInitResultView);
 globalButtonsContainer.addEventListener("click", handleButtonsClick);
