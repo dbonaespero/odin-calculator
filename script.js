@@ -49,11 +49,17 @@ function updateViewResult(newResult){
     globalResultViewContainer.textContent = newResult;
 }
 
-function clearView() {
-    globalFirstNum = null;
-    globalSecondNum = null;
-    globalOperator = null;
-    updateViewResult(globalInitResultView);
+function clear(what) {
+    switch(what) {
+    case "all":
+    case "model":
+	globalFirstNum = null;
+	globalSecondNum = null;
+	globalOperator = null;
+	if (what !== "all") { break; }
+    case "view":
+	updateViewResult(globalInitResultView);
+    }
 }
 
 function makeRegularView() {
@@ -90,7 +96,7 @@ function handleButtonsClick(event) {
 	handleNumberButtonClick(event);
     }
     else if (event.target.classList.contains("clear-button")) {
-	clearView();
+	clear("all");
     }
     else if (event.target.classList.contains("op-button")) {
 	handleOpClick(event);
@@ -118,5 +124,5 @@ let globalButtonsSymbols = [
 ];
 
 makeButtons(globalButtonsSymbols);
-clearView();
+clear("all");
 globalButtonsContainer.addEventListener("click", handleButtonsClick);
