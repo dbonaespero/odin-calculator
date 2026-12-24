@@ -1,4 +1,4 @@
-* what I have done
+* what I have done (<2026-12-24 Thu>
 ** functions
 *** pure
 - add
@@ -16,8 +16,7 @@ some of them mutate global variable, have deals with both view and model - prett
 - handleOpClick
 - handleEvalClick
 - handleButtonsClick
-** variables
-all of them - global
+** global variables
 - globalInitResultView - good
 - globalFirstNum - idk
 - globalSecondNum - idk
@@ -35,7 +34,7 @@ all of them - global
 - possibility of entering negative numbers
 - if there is 2nd operator entering, we have to evaluate our expr, like with ~=~, but we have to store those result and make it a new 1st num; then, entered new operator will be operator, and then, the user have to eneter a 2nd num
 - I dont want to round answers with long decimals
-- handling behavior when ~=~ pressed before entering all of the numbers or an operator
+- +handling behavior when ~=~ pressed before entering all of the numbers or an operator+ *done*
 - handling division by zero
 - handling consecutive operator button pressing - if consecutive operator buttons r pressed, our calculator should run any evaluations, it should only take the last operator entered to be used for the next operation
 - when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result
