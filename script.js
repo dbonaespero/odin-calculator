@@ -33,8 +33,14 @@ function makeButtons(buttons) {
 	if (Boolean(Number(buttonSymbol))) {
 	    btn.classList.add("number-button");
 	}
-	else if (buttonSymbol === globalClearText) {
+	else if (buttonSymbol === globalBackspaceBtnText) {
+	    btn.classList.add("backspace-button");
+	}
+	else if (buttonSymbol === globalClearBtnText) {
 	    btn.classList.add("clear-button");
+	}
+	else if (buttonSymbol === ".") {
+	    btn.classList.add("dot-button");
 	}
 	else if (buttonSymbol === "=") {
 	    btn.classList.add("eval-button");
@@ -115,12 +121,13 @@ let globalOperator = null;
 let globalButtonsContainer = document.querySelector(".buttons-container");
 let globalResultViewContainer = document.querySelector(".result-view-container");
 
-let globalClearText = "CLEAR";
+let globalClearBtnText = "CLEAR";
+let globalBackspaceBtnText = "BACKSPACE";
 
 let globalButtonsSymbols = [
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
     "+", "-", "*", "/",
-    "=", globalClearText,
+    "=", ".", globalClearBtnText, globalBackspaceBtnText,
 ];
 
 makeButtons(globalButtonsSymbols);
