@@ -33,6 +33,9 @@ function makeButtons(buttons) {
 	if (Boolean(Number(buttonSymbol))) {
 	    btn.classList.add("number-button");
 	}
+	if (buttonSymbol === globalClearText) {
+	    btn.classList.add("clear-button");
+	}
     }	
 }
 
@@ -61,6 +64,9 @@ function handleNumberButtonClick(e) {
 function handleButtonsClick(event) {
     if (event.target.classList.contains("number-button")) {
 	handleNumberButtonClick(event);
+    }
+    if (event.target.classList.contains("clear-button")) {
+	clearView();
     }
 }
 
