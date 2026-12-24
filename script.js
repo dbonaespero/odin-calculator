@@ -33,8 +33,14 @@ function makeButtons(buttons) {
 	if (Boolean(Number(buttonSymbol))) {
 	    btn.classList.add("number-button");
 	}
-	if (buttonSymbol === globalClearText) {
+	else if (buttonSymbol === globalClearText) {
 	    btn.classList.add("clear-button");
+	}
+	else if (buttonSymbol === "=") {
+	    btn.classList.add("eval-button");
+	}
+	else {
+	    btn.classList.add("op-button");
 	}
     }	
 }
@@ -50,6 +56,10 @@ function clearView() {
     updateViewResult(globalInitResultView);
 }
 
+function makeRegularView() {
+    updateViewResult(`${globalFirstNum} ${globalOperator} ${globalSecondNum}`);
+}
+
 function handleNumberButtonClick(e) {
     let num = Number(e.target.textContent);
     if (globalFirstNum === null) {
@@ -57,16 +67,24 @@ function handleNumberButtonClick(e) {
 	updateViewResult(globalFirstNum);
     } else {
 	globalSecondNum = num;
-	updateViewResult(`${globalFirstNum} ${globalOperator} ${globalSecondNum}`);
+	makeRegularView();
     }
+}
+
+function handleOpClick(e) {
+    globalOperator = e.target.textContent;
+    makeRegularView();
 }
 
 function handleButtonsClick(event) {
     if (event.target.classList.contains("number-button")) {
 	handleNumberButtonClick(event);
     }
-    if (event.target.classList.contains("clear-button")) {
+    else if (event.target.classList.contains("clear-button")) {
 	clearView();
+    }
+    else if (event.target.classList.contains("op-button")) {
+	handleOpClick(event);
     }
 }
 
