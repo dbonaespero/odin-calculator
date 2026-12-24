@@ -48,9 +48,24 @@ all of them - global
 the lowest priority:
 - GUI
 - keyboard support
-** functions wishlist
+
+should we make entering numbers events, like NumberAccumulated? No, we didnt know about OOP facilities yet
+
+operate() must be called not only when eval-button clicked - we must to call it also when user entered operator, 1st and 2nd arg, and then entered another op-button - in this case, we must eval current expr, store its result in the 1st arg, unset 2nd arg, set operator variable to clicked op-button's val
+** new functions wishlist
+- isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input
+- +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
+  1. +we have 2 args, an operator, and the user clicked the eval-button+
+  2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
 - isDecimal(numberRepresentation) - boolean, to disable 2nd floating point entering
+- handleKeyboardPress(event) - void, to handle keyboard input
 ** rewrite
-- makeButtons - add buttons for backspace, floating point
+- +makeButtons - add buttons for backspace, floating point+ *check*
+- +handleEvalClick - add if-statement with checking isItATimeToOperate+ *check*
 ** remove
 ** global
+- make vars to store operands, operator, fixed values
+- make view of buttons
+- set init state to display where result shows
+- register listeners of button clickings
+- register listeners of keyboard pressings

@@ -87,14 +87,27 @@ function handleNumberButtonClick(e) {
     }
 }
 
+function isItATimeToOperate() {
+    // It is a time when we have both args, an operator, and
+    // user pressed the operator-button or the eval-button
+    // This functions can be called in button-click event handlers only
+    return Boolean(
+	Number.isFinite(globalFirstNum) &&
+	Number.isFinite(globalSecondNum) &&
+	globalOperator
+    );
+}
+
 function handleOpClick(e) {
     globalOperator = e.target.textContent;
     makeRegularView();
 }
 
 function handleEvalClick(e) {
-    let res = operate(globalOperator, globalFirstNum, globalSecondNum);
-    updateViewResult(res);
+    if (isItATimeToOperate()) {
+	let res = operate(globalOperator, globalFirstNum, globalSecondNum);
+	updateViewResult(res);
+    }
 }
 
 function handleButtonsClick(event) {
