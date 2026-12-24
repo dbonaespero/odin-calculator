@@ -31,5 +31,26 @@ all of them - global
 - make init state displaying
 - register event listener for click events
 * what I have not done yet
+- possibility of entering numbers with more than 1 digit
+- possibility of entering negative numbers
+- if there is 2nd operator entering, we have to evaluate our expr, like with ~=~, but we have to store those result and make it a new 1st num; then, entered new operator will be operator, and then, the user have to eneter a 2nd num
+- I dont want to round answers with long decimals
+- handling behavior when ~=~ pressed before entering all of the numbers or an operator
+- handling division by zero
+- handling consecutive operator button pressing - if consecutive operator buttons r pressed, our calculator should run any evaluations, it should only take the last operator entered to be used for the next operation
+- when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result
+- floating point button; handling its behavior; we dhont let user type more than one decimal - disable the ~.~ button if there is already a decimal separator in the display
+- a backspace button, so the user can undo their last input if they click the wrong number
+- keyboard support
 - comfortable GUI
 * what I have to do
+** abstract
+the lowest priority:
+- GUI
+- keyboard support
+** functions wishlist
+- isDecimal(numberRepresentation) - boolean, to disable 2nd floating point entering
+** rewrite
+- makeButtons - add buttons for backspace, floating point
+** remove
+** global
