@@ -51,7 +51,15 @@ function updateNum(which, newVal) {
     }
 }
 
-function handleNumberButtonClick(linkToNumBtnElem) {
+function handleNumberButtonClick(e) {
+    let num = Number(e.target.textContent);
+    if (globalFirstNum === null) {
+	globalFirstNum = num;
+	updateViewResult(globalFirstNum);
+    } else {
+	globalSecondNum = num;
+	updateViewResult(`${globalFirstNum} ${globalOperator} ${globalSecondNum}`);
+    }
 }
 
 function handleButtonsClick(event) {
