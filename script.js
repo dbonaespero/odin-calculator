@@ -76,6 +76,11 @@ function handleOpClick(e) {
     makeRegularView();
 }
 
+function handleEvalClick(e) {
+    let res = operate(globalOperator, globalFirstNum, globalSecondNum);
+    updateViewResult(res);
+}
+
 function handleButtonsClick(event) {
     if (event.target.classList.contains("number-button")) {
 	handleNumberButtonClick(event);
@@ -85,6 +90,9 @@ function handleButtonsClick(event) {
     }
     else if (event.target.classList.contains("op-button")) {
 	handleOpClick(event);
+    }
+    else if (event.target.classList.contains("eval-button")) {
+	handleEvalClick(event);
     }
 }
 
