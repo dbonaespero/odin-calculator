@@ -40,17 +40,6 @@ function updateViewResult(newResult){
     globalResultViewContainer.textContent = newResult;
 }
 
-function updateNum(which, newVal) {
-    switch(which) {
-    case 1:
-	globalFirstNum = newVal;
-	break;
-    case 2:
-	globalSecondNum = newVal;
-	break;
-    }
-}
-
 function handleNumberButtonClick(e) {
     let num = Number(e.target.textContent);
     if (globalFirstNum === null) {
