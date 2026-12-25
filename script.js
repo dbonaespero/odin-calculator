@@ -4,7 +4,13 @@ function subtract(a, b) { return a-b;  }
 
 function multiply(a, b) { return a*b;  }
 
-function divide(a, b) { return a/b;  }
+function divide(a, b) {
+    if (b === 0) {
+	preventDivisionByZero();
+	return null;
+    }
+    return a/b;
+}
 
 function operate(op, a, b) {
     let res = null;
@@ -23,6 +29,13 @@ function operate(op, a, b) {
 	break;
     }
     return res;
+}
+
+function preventDivisionByZero() {
+    globalOperator = null;
+    globalFirstNum = null;
+    globalSecondNum = null;
+    updateViewResult(globalDivideByZeroView);
 }
 
 function makeButtons(buttons) {
@@ -70,9 +83,9 @@ function clear(what) {
 
 function makeRegularView() {
     let resView =
-	`${globalFirstNum ? globalFirstNum : ""}` +
-	`${globalOperator ? globalOperator : ""}` +
-	`${globalSecondNum ? globalSecondNum : ""}`;
+	`${globalFirstNum !== null ? globalFirstNum : ""}` +
+	`${globalOperator !== null ? globalOperator : ""}` +
+	`${globalSecondNum !== null ? globalSecondNum : ""}`;
     updateViewResult(resView);
 }
 
@@ -106,7 +119,9 @@ function handleOpClick(e) {
 function handleEvalClick(e) {
     if (isItATimeToOperate()) {
 	let res = operate(globalOperator, globalFirstNum, globalSecondNum);
-	updateViewResult(res);
+	if (res !== null) {
+	    updateViewResult(res);
+	}
     }
 }
 
@@ -126,6 +141,7 @@ function handleButtonsClick(event) {
 }
 
 let globalInitResultView = "0000";
+let globalDivideByZeroView = "DO NOT DIVIDE BY ZERO!";
 
 let globalFirstNum = null;
 let globalSecondNum = null;
