@@ -89,15 +89,28 @@ function makeRegularView() {
     updateViewResult(resView);
 }
 
-function handleNumberButtonClick(e) {
-    let num = Number(e.target.textContent);
-    if (globalFirstNum === null) {
-	globalFirstNum = num;
-	makeRegularView();
+function accumulateNum(digitStr, which) {
+    let tmpStr = (
+	which === "1st"
+	    ? globalFirstNum === null ? "" : globalFirstNum
+	    : globalSecondNum === null ? "" : globalSecondNum
+    ).toString();
+    tmpStr = tmpStr.concat(digitStr);
+    let newRes = Number(tmpStr);
+    if (which === "1st") {
+	globalFirstNum = newRes;
     } else {
-	globalSecondNum = num;
-	makeRegularView();
+	globalSecondNum = newRes;
     }
+}
+
+function handleNumberButtonClick(e) {
+    let nextDigit = e.target.textContent;
+    accumulateNum(
+	nextDigit,
+	globalOperator === null ? "1st" : "2nd"
+    );
+    makeRegularView();
 }
 
 function isItATimeToOperate() {
@@ -113,9 +126,11 @@ function isItATimeToOperate() {
 
 function handleOpClick(e) {
     let opSymbol = e.target.textContent;
-    // regular situation, when we have 1st operand and waiting for 2nd
-    globalOperator = opSymbol;
-    makeRegularView();
+    if (globalFirstNum !== null) {
+	// regular situation, when we have 1st operand and waiting for 2nd
+	globalOperator = opSymbol;
+	makeRegularView();
+    }
 }
 
 function handleEvalClick(e) {

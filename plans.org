@@ -56,7 +56,8 @@ operate() must be called not only when eval-button clicked - we must to call it 
 I decided to forgo the feature of entering unary operators
 ** new functions wishlist
 - +allowUnaryPlusAndMinus()+ *fuck*
-- isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input
+- +isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input+ *fuck*
+- accumulateNum(digitStr) - void, make globalNum string, concat digitStr, make result a number and store it in globalNum variable
 - +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
   1. +we have 2 args, an operator, and the user clicked the eval-button+
   2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
@@ -65,6 +66,7 @@ I decided to forgo the feature of entering unary operators
 ** rewrite
 - +makeButtons - add buttons for backspace, floating point+ *check*
 - +handleEvalClick - add if-statement with checking isItATimeToOperate+ *check*
+- handleNumberButtonClick - fix its behavior - it must accumulate num vars and make display updating when they was clicked; when?
 - handleOpClick -
   1. +allow unary (and handle if it is not + or -)+
   2. (pr1) problem solving
