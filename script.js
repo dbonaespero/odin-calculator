@@ -93,6 +93,27 @@ function makeRegularView() {
     updateViewResult(resView);
 }
 
+function handleBackspace() {
+    if (globalFirstNum && globalOperator && !globalSecondNum) {
+	globalOperator = null;
+    }
+    else if (globalFirstNum && globalSecondNum) {
+	globalSecondNum = globalSecondNum.substr(
+	    0, globalSecondNum.length - 1
+	);
+    }
+    else if (globalFirstNum && globalFirstNum.length > 1) {
+	globalFirstNum = globalFirstNum.substr(
+	    0, globalFirstNum.length - 1
+	);
+    }
+    else if (globalFirstNum === 0 || globalFirstNum.length === 1) {
+	clear("all");
+	return;
+    }
+    makeRegularView();
+}
+
 function hasADot(representation) {
     return representation.includes(".");
 }
@@ -209,6 +230,9 @@ function handleButtonsClick(event) {
     }
     else if (event.target.classList.contains("dot-button")) {
 	handleDotButtonClick(event);
+    }
+    else if (event.target.classList.contains("backspace-button")) {
+	handleBackspace();
     }
 }
 

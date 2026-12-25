@@ -39,8 +39,8 @@ some of them mutate global variable, have deals with both view and model - prett
 - +handling consecutive operator button pressing - if consecutive operator buttons r pressed, our calculator should not run any evaluations, it should only take the last operator entered to be used for the next operation+ *done*
 - +when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result+ *done*
 - +let unary plus and minus+ *fuck*
-- floating point button; handling its behavior; we dhont let user type more than one decimal - disable the ~.~ button if there is already a decimal separator in the display
-- a backspace button, so the user can undo their last input if they click the wrong number
+- +floating point button; handling its behavior; we dhont let user type more than one decimal - disable the ~.~ button if there is already a decimal separator in the display+ *done*
+- +a backspace button, so the user can undo their last input if they click the wrong number+ *done*
 - keyboard support
 - comfortable GUI
 * what I have to do
@@ -56,6 +56,8 @@ operate() must be called not only when eval-button clicked - we must to call it 
 I decided to forgo the feature of entering unary operators
 
 globaFirstNum and globalSecondNum will be stored as strings to access floating-point abilities
+
+handlers can be reused with keyboard events handling
 ** new functions wishlist
 - +allowUnaryPlusAndMinus()+ *fuck*
 - +isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input+ *fuck*
@@ -63,8 +65,8 @@ globaFirstNum and globalSecondNum will be stored as strings to access floating-p
 - +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
   1. +we have 2 args, an operator, and the user clicked the eval-button+
   2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
-- +isFloat(numberRepresentation) - boolean, to disable 2nd floating point entering+
-- handleDotButtonClick(e) - add a decimal dot at the end of the accumulating number; blocked if the dot is in the representation yet
+- +isFloat(numberRepresentation) - boolean, to disable 2nd floating point entering+ *fucked-check*
+- +handleDotButtonClick(e) - add a decimal dot at the end of the accumulating number; blocked if the dot is in the representation yet+ *check*
 - handleKeyboardPress(event) - void, to handle keyboard input
 ** rewrite
 - +makeButtons - add buttons for backspace, floating point+ *check*
