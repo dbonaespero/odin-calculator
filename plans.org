@@ -54,6 +54,8 @@ should we make entering numbers events, like NumberAccumulated? No, we didnt kno
 operate() must be called not only when eval-button clicked - we must to call it also when user entered operator, 1st and 2nd arg, and then entered another op-button - in this case, we must eval current expr, store its result in the 1st arg, unset 2nd arg, set operator variable to clicked op-button's val
 
 I decided to forgo the feature of entering unary operators
+
+globaFirstNum and globalSecondNum will be stored as strings to access floating-point abilities
 ** new functions wishlist
 - +allowUnaryPlusAndMinus()+ *fuck*
 - +isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input+ *fuck*
@@ -61,7 +63,8 @@ I decided to forgo the feature of entering unary operators
 - +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
   1. +we have 2 args, an operator, and the user clicked the eval-button+
   2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
-- isFloat(numberRepresentation) - boolean, to disable 2nd floating point entering
+- +isFloat(numberRepresentation) - boolean, to disable 2nd floating point entering+
+- handleDotButtonClick(e) - add a decimal dot at the end of the accumulating number; blocked if the dot is in the representation yet
 - handleKeyboardPress(event) - void, to handle keyboard input
 ** rewrite
 - +makeButtons - add buttons for backspace, floating point+ *check*

@@ -14,6 +14,8 @@ function divide(a, b) {
 
 function operate(op, a, b) {
     let res = null;
+    a = Number(a);
+    b = Number(b);
     switch(op) {
     case "+":
 	res = add(a, b);
@@ -28,7 +30,7 @@ function operate(op, a, b) {
 	res = divide(a, b);
 	break;
     }
-    return res;
+    return (res !== null ? res.toString() : res);
 }
 
 function preventDivisionByZero() {
@@ -36,6 +38,7 @@ function preventDivisionByZero() {
     globalFirstNum = null;
     globalSecondNum = null;
     updateViewResult(globalDivideByZeroView);
+    blockDotButton();
 }
 
 function makeButtons(buttons) {
@@ -78,6 +81,7 @@ function clear(what) {
 	if (what !== "all") { break; }
     case "view":
 	updateViewResult(globalInitResultView);
+	blockDotButton();
     }
 }
 
@@ -89,11 +93,8 @@ function makeRegularView() {
     updateViewResult(resView);
 }
 
-function isFloatNum(representation) {
-    return Boolean(
-	Number(representation) && Number.isFinite(representation) &&
-	    !Number.isInteger(representation)
-    );
+function hasADot(representation) {
+    return representation.includes(".");
 }
 
 function accumulateNum(charStr, which) {
@@ -103,11 +104,10 @@ function accumulateNum(charStr, which) {
 	    : globalSecondNum === null ? "" : globalSecondNum
     ).toString();
     tmpStr = tmpStr.concat(charStr);
-    let newRes = Number(tmpStr);
     if (which === "1st") {
-	globalFirstNum = newRes;
+	globalFirstNum = tmpStr;
     } else {
-	globalSecondNum = newRes;
+	globalSecondNum = tmpStr;
     }
 }
 
@@ -117,6 +117,14 @@ function handleNumberButtonClick(e) {
 	nextDigit,
 	globalOperator === null ? "1st" : "2nd"
     );
+    if (
+	!hasADot(
+	    globalOperator === null
+		? globalFirstNum
+		: globalSecondNum
+	)) {
+	unlockDotButton();
+    }
     makeRegularView();
 }
 
@@ -125,9 +133,9 @@ function isItATimeToOperate() {
     // user pressed the operator-button or the eval-button
     // This functions can be called in button-click event handlers only
     return Boolean(
-	Number.isFinite(globalFirstNum) &&
-	Number.isFinite(globalSecondNum) &&
-	globalOperator
+	Number.isFinite(Number(globalFirstNum)) &&
+	    Number.isFinite(Number(globalSecondNum)) &&
+	    globalOperator
     );
 }
 
@@ -150,6 +158,31 @@ function handleOpClick(e) {
     }
 }
 
+function blockDotButton() {
+    globalDotButton.disabled = true;
+}
+
+function unlockDotButton() {
+    globalDotButton.disabled = false;
+}
+
+function handleDotButtonClick(e) {
+    let currentAccumulated = (
+	globalOperator === null
+	    ? globalFirstNum
+	    : globalSecondNum
+    );
+    if (hasADot(currentAccumulated)) { return; }
+    currentAccumulated = (
+	currentAccumulated === globalFirstNum
+	    ? "1st"
+	    : "2nd"
+    );
+    accumulateNum(".", currentAccumulated);
+    blockDotButton();
+    makeRegularView();
+}
+
 function handleEvalClick(e) {
     if (isItATimeToOperate()) {
 	let res = operate(globalOperator, globalFirstNum, globalSecondNum);
@@ -157,6 +190,7 @@ function handleEvalClick(e) {
 	    updateViewResult(res);
 	    clear("model");
 	}
+	blockDotButton();
     }
 }
 
@@ -172,6 +206,9 @@ function handleButtonsClick(event) {
     }
     else if (event.target.classList.contains("eval-button")) {
 	handleEvalClick(event);
+    }
+    else if (event.target.classList.contains("dot-button")) {
+	handleDotButtonClick(event);
     }
 }
 
@@ -195,5 +232,7 @@ let globalButtonsSymbols = [
 ];
 
 makeButtons(globalButtonsSymbols);
+let globalDotButton = document.querySelector(".dot-button");
 clear("all");
+blockDotButton();
 globalButtonsContainer.addEventListener("click", handleButtonsClick);
