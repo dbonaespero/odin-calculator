@@ -30,7 +30,7 @@ function makeButtons(buttons) {
 	let btn = document.createElement("button");
 	btn.textContent = buttonSymbol;
 	globalButtonsContainer.appendChild(btn);
-	if (Boolean(Number(buttonSymbol))) {
+	if (Boolean(Number(buttonSymbol)) || buttonSymbol === "0") {
 	    btn.classList.add("number-button");
 	}
 	else if (buttonSymbol === globalBackspaceBtnText) {
