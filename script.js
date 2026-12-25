@@ -127,7 +127,17 @@ function isItATimeToOperate() {
 function handleOpClick(e) {
     let opSymbol = e.target.textContent;
     if (globalFirstNum !== null) {
-	// regular situation, when we have 1st operand and waiting for 2nd
+	if (globalSecondNum !== null) {
+	    let res = operate(globalOperator, globalFirstNum, globalSecondNum);
+	    if (res !== null) {
+		globalFirstNum = res;
+	    } else {
+		// division by zero! do not call other view mutations next
+		// model already nulled
+		return;
+	    }
+	    globalSecondNum = null;
+	}
 	globalOperator = opSymbol;
 	makeRegularView();
     }
