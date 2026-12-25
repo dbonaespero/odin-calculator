@@ -80,7 +80,7 @@ function handleNumberButtonClick(e) {
     let num = Number(e.target.textContent);
     if (globalFirstNum === null) {
 	globalFirstNum = num;
-	updateViewResult(globalFirstNum);
+	makeRegularView();
     } else {
 	globalSecondNum = num;
 	makeRegularView();
