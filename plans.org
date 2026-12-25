@@ -30,14 +30,14 @@ some of them mutate global variable, have deals with both view and model - prett
 - make init state displaying
 - register event listener for click events
 * what I have not done yet
-- possibility of entering numbers with more than 1 digit
+- +possibility of entering numbers with more than 1 digit+ *done*
 - +possibility of entering negative numbers+ *fuck*
 - if there is 2nd operator entering, we have to evaluate our expr, like with ~=~, but we have to store those result and make it a new 1st num; then, entered new operator will be operator, and then, the user have to eneter a 2nd num (pr1)
 - +I dont want to round answers with long decimals+ *ok*
 - +handling behavior when ~=~ pressed before entering all of the numbers or an operator+ *done*
 - +handling division by zero+ *done*
 - handling consecutive operator button pressing - if consecutive operator buttons r pressed, our calculator should run any evaluations, it should only take the last operator entered to be used for the next operation
-- when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result
+- +when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result+ *done*
 - +let unary plus and minus+ *fuck*
 - floating point button; handling its behavior; we dhont let user type more than one decimal - disable the ~.~ button if there is already a decimal separator in the display
 - a backspace button, so the user can undo their last input if they click the wrong number
@@ -57,7 +57,7 @@ I decided to forgo the feature of entering unary operators
 ** new functions wishlist
 - +allowUnaryPlusAndMinus()+ *fuck*
 - +isNumberAccumulationFinished() - boolean, checks wether we stored number properly and wether we can continue with another input+ *fuck*
-- accumulateNum(digitStr) - void, make globalNum string, concat digitStr, make result a number and store it in globalNum variable
+- +accumulateNum(digitStr) - void, make globalNum string, concat digitStr, make result a number and store it in globalNum variable+ *check*
 - +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
   1. +we have 2 args, an operator, and the user clicked the eval-button+
   2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
@@ -66,7 +66,7 @@ I decided to forgo the feature of entering unary operators
 ** rewrite
 - +makeButtons - add buttons for backspace, floating point+ *check*
 - +handleEvalClick - add if-statement with checking isItATimeToOperate+ *check*
-- handleNumberButtonClick - fix its behavior - it must accumulate num vars and make display updating when they was clicked; when?
+- +handleNumberButtonClick - fix its behavior - it must accumulate num vars and make display updating when they was clicked; when?+ *check*
 - handleOpClick -
   1. +allow unary (and handle if it is not + or -)+
   2. (pr1) problem solving

@@ -138,6 +138,7 @@ function handleEvalClick(e) {
 	let res = operate(globalOperator, globalFirstNum, globalSecondNum);
 	if (res !== null) {
 	    updateViewResult(res);
+	    clear("model");
 	}
     }
 }
