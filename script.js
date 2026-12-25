@@ -112,7 +112,9 @@ function isItATimeToOperate() {
 }
 
 function handleOpClick(e) {
-    globalOperator = e.target.textContent;
+    let opSymbol = e.target.textContent;
+    // regular situation, when we have 1st operand and waiting for 2nd
+    globalOperator = opSymbol;
     makeRegularView();
 }
 
