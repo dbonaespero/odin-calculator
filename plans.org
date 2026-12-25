@@ -1,4 +1,4 @@
-* what I have done (<2026-12-24 Thu>
+* what I have done (<2026-12-24 Thu>)
 ** functions
 *** pure
 - add

@@ -89,13 +89,13 @@ function makeRegularView() {
     updateViewResult(resView);
 }
 
-function accumulateNum(digitStr, which) {
+function accumulateNum(charStr, which) {
     let tmpStr = (
 	which === "1st"
 	    ? globalFirstNum === null ? "" : globalFirstNum
 	    : globalSecondNum === null ? "" : globalSecondNum
     ).toString();
-    tmpStr = tmpStr.concat(digitStr);
+    tmpStr = tmpStr.concat(charStr);
     let newRes = Number(tmpStr);
     if (which === "1st") {
 	globalFirstNum = newRes;
