@@ -89,6 +89,13 @@ function makeRegularView() {
     updateViewResult(resView);
 }
 
+function isFloatNum(representation) {
+    return Boolean(
+	Number(representation) && Number.isFinite(representation) &&
+	    !Number.isInteger(representation)
+    );
+}
+
 function accumulateNum(charStr, which) {
     let tmpStr = (
 	which === "1st"

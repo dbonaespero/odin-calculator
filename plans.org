@@ -61,7 +61,7 @@ I decided to forgo the feature of entering unary operators
 - +isItATimeToOperate() - boolean, checks wether we have to call operate; we have not if eval-button was clicked when we have not 2nd arg (in this case we should not do anything); we have to operate when+
   1. +we have 2 args, an operator, and the user clicked the eval-button+
   2. +we have 2 args, an operator, and the user clicked another op-button+ *check*
-- isDecimal(numberRepresentation) - boolean, to disable 2nd floating point entering
+- isFloat(numberRepresentation) - boolean, to disable 2nd floating point entering
 - handleKeyboardPress(event) - void, to handle keyboard input
 ** rewrite
 - +makeButtons - add buttons for backspace, floating point+ *check*
