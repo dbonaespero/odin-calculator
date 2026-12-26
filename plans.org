@@ -75,6 +75,7 @@ handlers can be reused with keyboard events handling
 - +handleOpClick+ -
   1. +allow unary (and handle if it is not + or -)+ *fuck*
   2. +(pr1) problem solving+ *check*
+- handleNumber(e) - to make it reusable, to use it with keyboard events
 ** remove
 ** global
 - make vars to store operands, operator, fixed values

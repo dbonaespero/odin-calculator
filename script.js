@@ -107,7 +107,7 @@ function handleBackspace() {
 	    0, globalFirstNum.length - 1
 	);
     }
-    else if (globalFirstNum === 0 || globalFirstNum.length === 1) {
+    else if (!globalFirstNum || globalFirstNum.length === 1) {
 	clear("all");
 	return;
     }
@@ -133,7 +133,9 @@ function accumulateNum(charStr, which) {
 }
 
 function handleNumber(e) {
-    let nextDigit = e.target.textContent;
+    // keydown or click?
+    let nextDigit =
+	e.type === "click" ? e.target.textContent : e.key;
     accumulateNum(
 	nextDigit,
 	globalOperator === null ? "1st" : "2nd"
@@ -236,6 +238,12 @@ function handleButtonsClick(event) {
     }
 }
 
+function handleKeyDown(event) {
+    if (event.key === "Backspace") {
+	handleBackspace();
+    }
+}
+
 let globalInitResultView = "0000";
 let globalDivideByZeroView = "DO NOT DIVIDE BY ZERO!";
 
@@ -260,3 +268,4 @@ let globalDotButton = document.querySelector(".dot-button");
 clear("all");
 blockDotButton();
 globalButtonsContainer.addEventListener("click", handleButtonsClick);
+document.addEventListener("keydown", handleKeyDown);
