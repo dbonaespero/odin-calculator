@@ -132,7 +132,7 @@ function accumulateNum(charStr, which) {
     }
 }
 
-function handleNumberButtonClick(e) {
+function handleNumber(e) {
     let nextDigit = e.target.textContent;
     accumulateNum(
 	nextDigit,
@@ -160,7 +160,7 @@ function isItATimeToOperate() {
     );
 }
 
-function handleOpClick(e) {
+function handleOperator(e) {
     let opSymbol = e.target.textContent;
     if (globalFirstNum !== null) {
 	if (globalSecondNum !== null) {
@@ -187,7 +187,7 @@ function unlockDotButton() {
     globalDotButton.disabled = false;
 }
 
-function handleDotButtonClick(e) {
+function handleDot(e) {
     let currentAccumulated = (
 	globalOperator === null
 	    ? globalFirstNum
@@ -204,7 +204,7 @@ function handleDotButtonClick(e) {
     makeRegularView();
 }
 
-function handleEvalClick(e) {
+function handleEvaluation(e) {
     if (isItATimeToOperate()) {
 	let res = operate(globalOperator, globalFirstNum, globalSecondNum);
 	if (res !== null) {
@@ -217,19 +217,19 @@ function handleEvalClick(e) {
 
 function handleButtonsClick(event) {
     if (event.target.classList.contains("number-button")) {
-	handleNumberButtonClick(event);
+	handleNumber(event);
     }
     else if (event.target.classList.contains("clear-button")) {
 	clear("all");
     }
     else if (event.target.classList.contains("op-button")) {
-	handleOpClick(event);
+	handleOperator(event);
     }
     else if (event.target.classList.contains("eval-button")) {
-	handleEvalClick(event);
+	handleEvaluation(event);
     }
     else if (event.target.classList.contains("dot-button")) {
-	handleDotButtonClick(event);
+	handleDot(event);
     }
     else if (event.target.classList.contains("backspace-button")) {
 	handleBackspace();
