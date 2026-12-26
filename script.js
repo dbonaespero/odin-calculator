@@ -189,7 +189,7 @@ function unlockDotButton() {
     globalDotButton.disabled = false;
 }
 
-function handleDot(e) {
+function handleDot() {
     let currentAccumulated = (
 	globalOperator === null
 	    ? globalFirstNum
@@ -231,7 +231,7 @@ function handleButtonsClick(event) {
 	handleEvaluation(event);
     }
     else if (event.target.classList.contains("dot-button")) {
-	handleDot(event);
+	handleDot();
     }
     else if (event.target.classList.contains("backspace-button")) {
 	handleBackspace();
@@ -241,6 +241,13 @@ function handleButtonsClick(event) {
 function handleKeyDown(event) {
     if (event.key === "Backspace") {
 	handleBackspace();
+    }
+    else if (event.key === ".") {
+	// whether block the dot button
+	let dotBtn = document.querySelector(".dot-button");
+	if (!(dotBtn.disabled)) {
+	    handleDot();
+	}
     }
 }
 
