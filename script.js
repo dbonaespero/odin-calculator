@@ -35,35 +35,13 @@ const State = {};
 const MutateModel = {
     init() {
 	State.operator = null;
-	State.firstNumber = null;
-	State.secondNumber = null;
-	State.cursor = "1st";
+	State.firstAcc = null;
+	State.secondAcc = null;
+	State.currentStateIndex = 0;
     },
-    nextCursor() {
-	switch(State.cursor) {
-	case "1st":
-	    State.cursor = "op";
-	    break;
-	case "op":
-	    State.cursor = "2nd";
-	    break;
-	default:
-	    console.log("Invariant! Error use nextCursor()!");
-	    debugger;
-	}
+    nextState() {
     },
-    prevCursor() {
-	switch(State.cursor) {
-	case "op":
-	    State.cursor = "1st";
-	    break;
-	case "2nd":
-	    State.cursor = "op";
-	    break;
-	default:
-	    console.log("Invariant! Error use prevCursor()!");
-	    debugger;
-	}
+    prevState() {
     },
 }
 
