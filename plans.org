@@ -4,7 +4,6 @@
 - [ ] if there is 2nd operator entering, we have to evaluate our expr, like with ~=~, but we have to store those result and make it a new 1st num; then, entered new operator will be operator, and then, the user have to eneter a 2nd num
 - [ ] print a snarky error message if the user tries to divide by 0
 - [ ] dot button (and eval too, and operator ones too, I guess) must be disabled when it fits the context
-- [ ] handling consecutive operator button pressing - if consecutive operator buttons r pressed, our calculator should not run any evaluations, it should only take the last operator entered to be used for the next operation
 - [ ] when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result done
 - [ ] gui, including event reactions
 * solution
@@ -12,7 +11,7 @@
 - add an object that will be a current state (State)
   - it will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start-or-change-operator" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); scheme of this:
     #+BEGIN_SRC
-      0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) <---> 6
+      0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) ---> 6
       ^       |       |                          |       |       |                          | (clear)
       |       |       |                          |       |       |                          |
       +-------------------------------------------------------------------------------------+
@@ -22,8 +21,11 @@
       
     #+END_SRC
     these states are switches when DOM-events occured; result of the division by zero is not a separate state; how will the states differ?
-| criteria | S0               | S1 | S2 | S3 | S4 | S5 | S6 |
-|----------+------------------+----+----+----+----+----+----|
-| briefly  | start with zeros |    |    |    |    |    |    |
+| criteria         | S0              | S1            | S2            | S3             | S4                | S5             | S6             |
+|------------------+-----------------+---------------+---------------+----------------+-------------------+----------------+----------------|
+| briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd           | 2nd has a dot  | showing result |
+| disabled actions | o dt evl clr bs | eval          | dot, eval     | op, dot, eval  | none              | dot            | o dot eval bs  |
+| when goes next   | has digit       | has dot or op | has op        | 2nd has digit  | dot or op or eval | has op or eval | has digit      |
+| when goes back   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc     | bs killed dot  | none           |
     
 - add an object that will be a namespace for mutating of model actions (MutateModel)
