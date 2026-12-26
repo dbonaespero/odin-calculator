@@ -1,3 +1,5 @@
+// Model
+
 function add(a, b) { return a+b;  }
 
 function subtract(a, b) { return a-b;  }
@@ -25,6 +27,45 @@ function operate(op, a, b) {
     return res;
 }
 
-let firstNum;
-let secondNum;
-let operator;
+const State = {};
+
+// View
+
+// Update
+const MutateModel = {
+    init() {
+	State.operator = null;
+	State.firstNumber = null;
+	State.secondNumber = null;
+	State.cursor = "1st";
+    },
+    nextCursor() {
+	switch(State.cursor) {
+	case "1st":
+	    State.cursor = "op";
+	    break;
+	case "op":
+	    State.cursor = "2nd";
+	    break;
+	default:
+	    console.log("Invariant! Error use nextCursor()!");
+	    debugger;
+	}
+    },
+    prevCursor() {
+	switch(State.cursor) {
+	case "op":
+	    State.cursor = "1st";
+	    break;
+	case "2nd":
+	    State.cursor = "op";
+	    break;
+	default:
+	    console.log("Invariant! Error use prevCursor()!");
+	    debugger;
+	}
+    },
+}
+
+// Init
+MutateModel.init();

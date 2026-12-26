@@ -1,0 +1,7 @@
+* requirements
+
+* solution
+- try to make tea (the elm architecture) a bit
+- add an object that will be a current state (State)
+  - it will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2), "second-operand-start-or-change-operator" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - 0 -> 1 <-> 2 <-> 3 <-> 4 - the 1st state will be achieved only at the page loading or when clean button will be pressed, and after the last state we can go only to the second (the 1 index)
+- add an object that will be a namespace for mutating of model actions (MutateModel)
