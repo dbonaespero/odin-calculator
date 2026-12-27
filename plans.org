@@ -80,14 +80,14 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
 - add an object that will be a namespace for mutating of model actions (MutateModel); it will have init() method, changeState(by) method to change states, where by will be a number (positive - go next, negative - go back),
 *** pseudocode
 #+BEGIN_SRC
-  OBJ MutateMode
+  OBJ Update
     init
     clear
   
   
     nextState
     prevState
-  END MutateMode
+  END Update
 #+END_SRC
 ** MutateView obj
 - add an object that will be a namespace for mutating of view actions;  
@@ -123,4 +123,39 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
   # Init
   
   CALL main
+#+END_SRC
+* pseudocode #2
+we listen events
+we react on them or not
+we react if our state lets us; our state is a number; with this number associated a set of boolean vars; events which we r listen for can switch the state's number
+
+#+BEGIN_SRC
+globalState {
+  firstAcc,
+  opAcc,
+  secondAcc,
+  render,
+}
+
+S0 {
+  ignore: [operators, dot, eval, clear, backspace,],
+  reactOn: [digits,],
+  switch: switches to S1 if we get a digit from input,
+  # whenGoesToS1: gives that digit or modifies global 1stAcc var
+  react: {
+    onDigit: append globalState.firstAcc,
+  }
+}
+
+S1 {
+  ignore: [eval,],
+  react: [digits, dot, operator, clear, backspace],
+  switch: {
+    switches to S0 if we get a clear from input,
+    
+  }
+}
+
+input(event)
+if
 #+END_SRC
