@@ -9,8 +9,9 @@
 * solution
 - try to make tea (the elm architecture) a bit
 - numbers will be stored as a strings; they will be properties of the State, called firstAcc and secondAcc
+** The State obj
 - add an object that will be a current state (State)
-  - it will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); scheme of this:
+We will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); scheme of this:
     #+BEGIN_SRC
       0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) ---> 6
       ^       |       |                          |       |       |                          | (clear)
@@ -35,6 +36,6 @@
 | goes back by 1   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc        | bs killed dot  | none           |
 | goes back more   | none            | clear (S0)    | clr           | clr            | clr+S3(ns and 2nd o) | like s4        | clr            |
 
-   - about transition from S4/S5 to S3 - if op is division - check if the 2nd number is 0, if true - go to the S6, else go to the S3
-    
-- add an object that will be a namespace for mutating of model actions (MutateModel); it will have init() method, changeState(by) method to change states, where by will be a number (positive - go next, negative - go back), 
+about transition from S4/S5 to S3 - if op is division - check if the 2nd number is 0, if true - go to the S6, else go to the S3
+** MutateModel obj
+- add an object that will be a namespace for mutating of model actions (MutateModel); it will have init() method, changeState(by) method to change states, where by will be a number (positive - go next, negative - go back),
