@@ -1,11 +1,23 @@
-* requirements
+* requirements (when we will successfully solved the problem)
+** from the odin project
 - [ ] digit buttons, operator buttons, clear button, eval button, backspace button, dot button
-- [ ] handlers are useable with both keyboard events and mouse click events
 - [ ] if there is 2nd operator entering, we have to evaluate our expr, like with ~=~, but we have to store those result and make it a new 1st num; then, entered new operator will be operator, and then, the user have to eneter a 2nd num
 - [ ] print a snarky error message if the user tries to divide by 0
 - [ ] dot button (and eval too, and operator ones too, I guess) must be disabled when it fits the context
 - [ ] when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result done
+** my own
+- [ ] handlers are useable with both keyboard events and mouse click events
 - [ ] gui, including event reactions
+- [ ] TEA, namespaces for Model, View, Update
+** event handlings
+DOM-events (only them) changes properties of the State object and causes the state transitions (we will have 7 states; see below)
+*** mouse-click
+- listen them on buttons; disable some ones in some states (only digit-buttons never can be disabled); all of them: digits, CLEAR (at the table below - clr), dot (at the table below - dt), BACKSPACE (at the table below - bs), operators (at the table below - o/op), eval (~=~ sign) (at the table below - evl)
+*** keyboard
+- listen them ("keydown") on document, looking for ~KeyboardEvent.key~, ~0..9~ means digits (always handle them), ~c~ means CLEAR (can be ignored if disabled in current state), ~.~ means dot (can be ignored if disabled in current state), ~Backspace~ means BACKSPACE (can be ignored if disabled in current state), ~+-*/~ means operators (can be ignored in current state), ~=~ means eval (can be ignored in current state)
+** GUI
+- [ ] warn user about key meanings (c - clear)
+- [ ] warn user about division by zero (via a string, and this will be a valid result; make this string red)
 * solution
 - try to make tea (the elm architecture) a bit
 - numbers will be stored as a strings; they will be properties of the State, called firstAcc and secondAcc
@@ -27,15 +39,20 @@ We will have an array of states (possibleStates), a State can have one of them a
       
     #+END_SRC
     these states are switches when DOM-events occured; result of the division by zero is not a separate state; how will the states differ?
-| criteria         | S0              | S1            | S2            | S3             | S4                   | S5             | S6             |
-|------------------+-----------------+---------------+---------------+----------------+----------------------+----------------+----------------|
-| briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd              | 2nd has a dot  | showing result |
-| disabled actions | o dt evl clr bs | eval          | dot, eval     | op, dot, eval  | none                 | dot            | o dot eval bs  |
-| goes next by 1   | has digit       | has dot or op | has op        | 2nd has digit  | dot or op or eval    | has op or eval | has digit      |
-| goes next more   | none            | none          | none          | none           | none                 | none           | none           |
-| goes back by 1   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc        | bs killed dot  | none           |
-| goes back more   | none            | clear (S0)    | clr           | clr            | clr+S3(ns and 2nd o) | like s4        | clr            |
+| criteria         | S0              | S1            | S2            | S3             | S4                   | S5             | S6           |
+|------------------+-----------------+---------------+---------------+----------------+----------------------+----------------+--------------|
+| briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd              | 2nd has a dot  | show result  |
+| disabled actions | o dt evl clr bs | eval          | dot, eval     | op, dot, eval  | none                 | dot            | o dt eval bs |
+| goes next by 1   | has digit       | has dot or op | has op        | 2nd has digit  | dot or op or eval    | has op or eval | has digit    |
+| goes next more   | none            | none          | none          | none           | none                 | none           | none         |
+| goes back by 1   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc        | bs killed dot  | none         |
+| goes back more   | none            | clear (S0)    | clr           | clr            | clr+S3(ns and 2nd o) | like s4        | clr          |
 
 about transition from S4/S5 to S3 - if op is division - check if the 2nd number is 0, if true - go to the S6, else go to the S3
 ** MutateModel obj
 - add an object that will be a namespace for mutating of model actions (MutateModel); it will have init() method, changeState(by) method to change states, where by will be a number (positive - go next, negative - go back),
+** MutateView obj
+- add an object that will be a namespace for mutating of view actions;  
+* steps/tasks
+1. Make plans of the whole project first; *NO JS CODE BEFORE PLEUSOCODE/SPECIFICATION!*
+* pseudocode
