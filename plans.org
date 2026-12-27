@@ -9,10 +9,11 @@
 - [ ] handlers are useable with both keyboard events and mouse click events
 - [ ] gui, including event reactions
 - [ ] TEA, namespaces for Model, View, Update
+- [ ] BACKSPACE deletes the last item of the current acc if current acc has smth, else if current acc is empty - changes state back by 1 step
 ** event handlings
 DOM-events (only them) changes properties of the State object and causes the state transitions (we will have 7 states; see below)
 *** mouse-click
-- listen them on buttons; disable some ones in some states (only digit-buttons never can be disabled); all of them: digits, CLEAR (at the table below - clr), dot (at the table below - dt), BACKSPACE (at the table below - bs), operators (at the table below - o/op), eval (~=~ sign) (at the table below - evl)
+- listen them on buttons; disable some ones in some states (only digit-buttons never can be disabled) (at the table below - d); all of them: digits, CLEAR (at the table below - clr), dot (at the table below - dt), BACKSPACE (at the table below - bs), operators (at the table below - o/op), eval (~=~ sign) (at the table below - evl)
 *** keyboard
 - listen them ("keydown") on document, looking for ~KeyboardEvent.key~, ~0..9~ means digits (always handle them), ~c~ means CLEAR (can be ignored if disabled in current state), ~.~ means dot (can be ignored if disabled in current state), ~Backspace~ means BACKSPACE (can be ignored if disabled in current state), ~+-*/~ means operators (can be ignored in current state), ~=~ means eval (can be ignored in current state)
 ** GUI
@@ -23,6 +24,7 @@ DOM-events (only them) changes properties of the State object and causes the sta
 - numbers will be stored as a strings; they will be properties of the State, called firstAcc and secondAcc
 ** The State obj
 - add an object that will be a current state (State)
+- each state will have one current accumulator where input appends
 We will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); scheme of this:
     #+BEGIN_SRC
       0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) ---> 6
@@ -39,14 +41,20 @@ We will have an array of states (possibleStates), a State can have one of them a
       
     #+END_SRC
     these states are switches when DOM-events occured; result of the division by zero is not a separate state; how will the states differ?
-| criteria         | S0              | S1            | S2            | S3             | S4                   | S5             | S6           |
-|------------------+-----------------+---------------+---------------+----------------+----------------------+----------------+--------------|
-| briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd              | 2nd has a dot  | show result  |
-| disabled actions | o dt evl clr bs | eval          | dot, eval     | op, dot, eval  | none                 | dot            | o dt eval bs |
-| goes next by 1   | has digit       | has dot or op | has op        | 2nd has digit  | dot or op or eval    | has op or eval | has digit    |
-| goes next more   | none            | none          | none          | none           | none                 | none           | none         |
-| goes back by 1   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc        | bs killed dot  | none         |
-| goes back more   | none            | clear (S0)    | clr           | clr            | clr+S3(ns and 2nd o) | like s4        | clr          |
+| criteria         | S0              | S1            | S2            | S3             | S4                   | S5            | S6           |
+|------------------+-----------------+---------------+---------------+----------------+----------------------+---------------+--------------|
+| briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd              | 2nd has a dot | show result  |
+| disabled actions | o dt evl clr bs | eval          | dot, eval     | op, dot, eval  | none                 | dot           | o dt eval bs |
+| allowed actions  | digits          | d dt o clr bs | d o clr bs    | d bs clr       | all                  | evl clr bs    | d clr        |
+| goes next by 1   | has digit       | has dot or op | has op        | 2nd has digit  | dot or eval          | eval          | has digit    |
+| goes next more   | none            | none          | none          | none           | none                 | none          | none         |
+| goes back by 1   | none            | bs killed acc | bs killed dot | bs killed op   | bs killed acc        | bs killed dot | none         |
+| goes back more   | none            | clear (S0)    | clr           | clr            | clr+S3(ns and 2nd o) | like s4       | clr          |
+| appends acc inp  | 1st acc         | 1st or op     | 1st or op     | 2nd            | 2 or (o + evl to 1)  | like s4       | none         |
+| truncs acc by bs | none            | 1st           | 1st           | op             | 2nd                  | 2nd           | none         |
+| 1st acc          | ""              | accumulating  | continue      | stop           | stop                 | stop          | ""           |
+| op               | ""              | accumulating  | continue      | stop           | continue             | continue      | ""           |
+| 2nd acc          | ""              | ""            | ""            | accumulating   | continue             | continue      | ""           |
 
 about transition from S4/S5 to S3 - if op is division - check if the 2nd number is 0, if true - go to the S6, else go to the S3
 ** MutateModel obj
@@ -55,4 +63,9 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
 - add an object that will be a namespace for mutating of view actions;  
 * steps/tasks
 1. Make plans of the whole project first; *NO JS CODE BEFORE PLEUSOCODE/SPECIFICATION!*
+2. Define all of states
+3. Define GUI
+4. Define GUI actions
+5. Complete all of pseudocode
+6. Write our js code
 * pseudocode
