@@ -8,7 +8,6 @@
 ** my own
 - [ ] handlers are useable with both keyboard events and mouse click events
 - [ ] gui, including event reactions
-- [ ] TEA, namespaces for Model, View, Update
 - [ ] BACKSPACE deletes the last item of the current acc if current acc has smth, else if current acc is empty - changes state back by 1 step
 ** event handlings
 DOM-events (only them) changes properties of the State object and causes the state transitions (we will have 7 states; see below)
