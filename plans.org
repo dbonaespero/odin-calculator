@@ -6,7 +6,7 @@
 - [ ] dot button (and eval too, and operator ones too, I guess) must be disabled when it fits the context
 - [ ] when a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result done
 ** my own
-- [ ] handlers are useable with both keyboard events and mouse click events
+- [ ] handlers are useable with both keyboard events and mouse click events; try to make reusable things
 - [ ] gui, including event reactions
 - [ ] BACKSPACE deletes the last item of the current acc if current acc has smth, else if current acc is empty - changes state back by 1 step
 ** event handlings
@@ -27,7 +27,7 @@ DOM-events (only them) changes properties of the State object and causes the sta
 ** The State obj
 - add an object that will be a current state (State)
 - each state will have one current accumulator where input appends
-We will have an array of states (possibleStates), a State can have one of them at a time, which? ~possibleState[currentStateIndex]~ - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); scheme of this:
+We will have a set of states, a State can have one of them at a time - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index);
     #+BEGIN_SRC
       0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) ---> 6
       ^       |       |                          |       |       |                          | (clear)
@@ -129,30 +129,113 @@ we react on them or not
 we react if our state lets us; our state is a number; with this number associated a set of boolean vars; events which we r listen for can switch the state's number
 
 #+BEGIN_SRC
-globalState {
+currentGlobalState {
   firstAcc,
   opAcc,
   secondAcc,
-  render,
+  stateNumber,
+  haveDotInFocusedAcc,
 }
 
-S0 {
+S0 { // init
   ignore: [operators, dot, eval, clear, backspace,],
   reactOn: [digits,],
-  switch: switches to S1 if we get a digit from input,
+  switches: switches to S1 if we get a digit from input (and appends this digit to the firstAcc),
   # whenGoesToS1: gives that digit or modifies global 1stAcc var
   react: {
-    onDigit: append globalState.firstAcc,
-  }
+    onDigit: append currentGlobalState.firstAcc (and switches to S1),
+  },
+  display: 0000,
 }
 
-S1 {
+S1 { // accumulating the int part of the 1st acc
   ignore: [eval,],
-  react: [digits, dot, operator, clear, backspace],
-  switch: {
-    switches to S0 if we get a clear from input,
-    
-  }
+  reactOn: [digits, dot, operator, clear, backspace],
+  switches: {
+    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S0 if we get a bit of backspaces and now the firstAcc is empty (each backspace deletes the current last item of the acc),
+    switches to S2 if we get a dot (and store it in firstAcc),
+    switches to S3 if we get an operator (and store it in opAcc),
+  },
+  react: {
+    onDigit: append currentGlobalState.firstAcc,
+    onDot: append currentGlobalState.firstAcc (and switches to S2),
+    onOperator: append currentGlobalState.opAcc (and switches to S3),
+    onClear: delete all accs (and switches to S0),
+    onBackspace: delete the last item of currentGlobalState.firstAcc (and switches to S0 if we delete the only one item from the firstAcc),
+  },
+  display: firstAcc,
+}
+
+S2 { // accumulating the floating part of the 1st acc
+  ignore: [dot, eval,],
+  reactOn: [digit, operator, clear, backspace,],
+  switches: {
+    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S1 if we get a bit of backspaces and it/they deletes a dot from firstAcc (each backspace deletes the current last item of the acc),
+    switches to S3 if we get an operator (and store it in oppAcc),
+  },
+  react: {
+    onDigit: append currentGlobalState.firstAcc,
+    onOperator: append currentGlobalState.opAcc (and switches to S3),
+    onClear: delete all accs (and switches to S0),
+    onBackspace: delete the last item of the firstAcc (and switches to S1 if the first acc doesnt have a dot anymore),
+  },
+  display: firstAcc,
+}
+
+S3 { // accumulated an operator and can go next or go back
+  ignore: [op, dot, eval,],
+  reactOn: [digit, backspace, clear,],
+  switches: {
+    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S1 if we get a backspace and the firstAcc doesnt contain the dot (and deletes opAcc),
+    switches to S2 if we get a backspace and the firstAcc contains the dot (and deletes opAcc),
+    switches to S4 if we get a number (and store it in secondAcc),
+  },
+  react: {
+    onDigit: append currentGlobalState.secondAcc (and switches to S4),
+    onBackspace: delete opAcc (and switches to S1 if firstAcc doesnt contain the dot or switches to S2 if firstAcc contains a dot),
+    onClear: delete all accs (and switches to S0),
+  },
+  display: firstAcc opAcc
+}
+
+S4 { // accumulating the int part of the 2nd acc
+  ignore: [],
+  reactOn: [digit, dot, eval, operator, clear, backspace,],
+  switches: {
+    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S3 if we get an operator (the 2nd operator; if 1st operator is division, Number(secondAcc) must not be 0; we have to eval (op 1st 2nd), store result in 1st, delete secondAcc, make new operator a new opAcc val),
+    switches to S3 if we get a backspace and it makes the secondAcc empty (delete secondAcc),
+    switches to S5 if we get a dot (and store it in secondAcc),
+    switches to S6 if we get an operator or an eval and current opAcc is division and Number(secondAcc) is 0 (delete opAcc secondAcc, set error msg on firstAcc) (division by zero preventing),
+    switches to S6 if we get an eval (operate, then store the result in firstAcc, delete secondAcc and opAcc),
+  },
+  react: {
+    onDigit: append currentGlobalState.secondAcc,
+    onDot: append currentGlobalState.secondAcc (and switches to S5),
+    onEval: {
+      if opAcc is division and if Number(secondAcc) is 0: store the error msg in firstAcc, delete secondAcc and opAcc, switch to S6,
+      else: operate (store the result in firstAcc, delete secondAcc and opAcc, switch to S6),
+    },
+    onOperator: {
+      if opAcc is division and if Number(secondAcc) is 0: store the error msg in firstAcc, delete secondAcc and opAcc, switch to S6,
+      else: operate and store the result in firstAcc then delete secondAcc then make that operator new opAcc then switches to S3,
+    },
+    onClear: delete all accs (and switches to S0),
+    onBackspace: delete the last item of the secondAcc (and switches to S3 if we delete whole acc),
+  },
+  display: firstAcc opAcc secondAcc,
+}
+
+S5 { // accumulating the floating part of the 2nd acc
+  ignore: [dot,],
+  reactOn: [digit, eval, operator, clear, backspace,],
+  switches: {
+    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to if we get an operator (the 2nd operator; in this case, we have to eval (op 1st 2nd)
+  },
 }
 
 input(event)
