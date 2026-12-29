@@ -43,7 +43,8 @@ const states = [
 	React: {
 	    onDigit(item) { // only onDigit and onOperator should have an arg
 		currentGlobalState.firstAcc = "";
-		currentGlobalState.firstAcc.concat(item);
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.concat(item);
 		currentGlobalState.stateNumber = 1;
 	    },
 	},
@@ -75,7 +76,7 @@ const states = [
 	    onBackspace() {
 		currentGlobalState.firstAcc =
 		    currentGlobalState.firstAcc.slice(
-			0, currentGlobaState.firstAcc.length - 1
+			0, currentGlobalState.firstAcc.length - 1
 		    );
 		if (currentGlobalState.firstAcc === "") {
 		    currentGlobalState.firstAcc = initDisplay;
