@@ -19,30 +19,14 @@ DOM-events (only them) changes properties of the State object and causes the sta
 - [ ] warn user about key meanings (c - clear)
 - [ ] warn user about division by zero (via a string, and this will be a valid result; make this string red)
 * solution
-- try to make tea (the elm architecture) a bit
 - numbers will be stored as a strings; they will be properties of the State, called firstAcc and secondAcc; operator accumulator also will be a string, and all of other inputs will be a string
 - do not forget to make this strings numbers while operating and vice versa
 - desired output - View (DOM-elements) mutating
-- steps from input do desired output: handle DOM-event, interpret it (handleInput function in the future), accumulate interpretation if necessarry, change state if necessary (some of the MutateModel properties), update View if necessary (MutateView), repeat
+- steps from input do desired output: handle DOM-event, interpret it, accumulate interpretation if necessarry, change state if necessary, update View if necessary, repeat
 ** The State obj
 - add an object that will be a current state (State)
 - each state will have one current accumulator where input appends
-We will have a set of states, a State can have one of them at a time - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index);
-    #+BEGIN_SRC
-      0 <---> 1 <---> 2 (can be very fast) <---> 3 <---> 4 <---> 5 (can be very fast) ---> 6
-      ^       |       |                          |       |       |                          | (clear)
-      |       |       |                          |       |       |                          |
-      +-------------------------------------------------------------------------------------+
-              ^                                  ^       |       |                          | (2nd op entered when have 1st op and 2nd)
-              |                                  |       |       |                          |
-              |                                  +-------+-------+                          |
-              |                                                                             |  
-              |                                                                             | (straightforward)
-              |                                                                             |
-              +-----------------------------------------------------------------------------+
-      
-    #+END_SRC
-    these states are switches when DOM-events occured; result of the division by zero is not a separate state; how will the states differ?
+We will have a set of states, a State can have one of them at a time - currentStateIndex will be a number, elements (states) of possibleStates will be strings, they will be represent what we are waiting for ("first-operand-only-init" (0), "first-operand-continue-or-dot-or-operator" (1), "first-operand-continue-or-operator" (2) (can be very fast if dot was not entering and operator entered; activates if first arg has a dot), "second-operand-start" (3), "second-operand-continue-or-dot-or-result-or-next-operator" (4), "second-operand-continue-or-result-or-next-operator" (5) (activates if 2nd arg has a dot), "next-first-operand-after-result" (6) - 7 states); after the last of possibleStates we will go to second (the 1 index) in a straightforward path, or we can go back with a backspace possibilities - the 1st state will be achieved at the page loading or when clean button will be pressed or when everything will be backspaced, and after the last state we can go only to the second (the 1 index); these states are switches when DOM-events occured; result of the division by zero is not a separate state; how will the states differ?
 | criteria         | S0              | S1            | S2            | S3             | S4                   | S5             | S6           |
 |------------------+-----------------+---------------+---------------+----------------+----------------------+----------------+--------------|
 | briefly          | 0000            | acc 1st       | 1st has a dot | has op and 1st | acc 2nd              | 2nd has a dot  | show result  |
@@ -75,21 +59,6 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
     SEQUENCE allowedNextStates
   END State
 #+END_SRC
-** MutateModel obj
-- add an object that will be a namespace for mutating of model actions (MutateModel); it will have init() method, changeState(by) method to change states, where by will be a number (positive - go next, negative - go back),
-*** pseudocode
-#+BEGIN_SRC
-  OBJ Update
-    init
-    clear
-  
-  
-    nextState
-    prevState
-  END Update
-#+END_SRC
-** MutateView obj
-- add an object that will be a namespace for mutating of view actions;  
 * steps/tasks
 1. Make plans of the whole project first; *NO JS CODE BEFORE PLEUSOCODE/SPECIFICATION!*
 2. Define all of states
@@ -97,8 +66,6 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
 4. Define GUI actions
 5. Complete all of pseudocode
 6. Write our js code
-* functions wishlist
-- main()
 * pseudocode
 #+BEGIN_SRC
   # Model
@@ -123,22 +90,25 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
   
   CALL main
 #+END_SRC
-* pseudocode #2
+* pseudocode
 we listen events
 we react on them or not
 we react if our state lets us; our state is a number; with this number associated a set of conditions; events which we r listen for can switch the state's number
+states will be an array of objects (S0-S6)
 
 #+BEGIN_SRC
+/*
 currentGlobalState {
   firstAcc,
   opAcc,
   secondAcc,
   stateNumber,
 }
-
-S0 { // init
+*/
+  
+S0 { // init state
   ignore: [operators, dot, eval, clear, backspace,],
-  reactOn: [digits,],
+  reactOn: [digit,],
   switches: switches to S1 if we get a digit from input (make firstAcc empty then appends this digit to the firstAcc),
   # whenGoesToS1: gives that digit or modifies global 1stAcc var
   react: {
@@ -149,7 +119,7 @@ S0 { // init
 
 S1 { // accumulating the int part of the 1st acc
   ignore: [eval,],
-  reactOn: [digits, dot, operator, clear, backspace],
+  reactOn: [digit, dot, operator, clear, backspace],
   switches: {
     switches to S0 if we get a clear from input (delete opAcc secondAcc, set firstAcc "0000"),
     switches to S0 if we get a bit of backspaces and now the firstAcc is empty (each backspace deletes the current last item of the acc),
@@ -268,27 +238,143 @@ S6 { // showing the result; we must have only firstAcc now
   display: firstAcc
 }
 
-associatedWith(event) will returns the type of the input (digit, dot, eval, operator, clear, backspace)
-  
-input(event) {
-  switch event.type {
+associatedType(eventOrElem) // will returns the type of the input (digit, dot, eval, operator, clear, backspace) {
+  typeOfButton(button) {
+    if button.classList.contains("digit") then return digit
+    else if button.classList.contains("dot") then return dot
+    else if button.classList.contains("eval") then return eval
+    else if button.classList.contains("operator") then return operator
+    else if button.classList.contains("clear") then return clear
+    else if button.classList.contains("backspace") then return backspace
+  }
+
+  let event;
+  if (eventOrElem.target) // if true - this is an event, else - a button element
+  then event = eventOrElem
+  else return typeOfButton(eventOrElem)
+
+  let content;
+  swtich event.type {
   case click:
-    if associatedWith(event) contains of states[currentGlobalState.stateNumber].reactOn
-    then
-      switch associatedWith(event) {
-      case digit:
-        states[currentGlobalState.stateNumber].react.onDigit
-      esac
-      case dot:
-        
-      esac
-      }
-    endif
+    content = event.target.textContent
   esac
   case keydown:
+    content = event.key
+    }
+  esac
+  }
+  if (content is 0 or 1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9)
+  then return digit
+  else if content is .
+  then return dot
+  esle if content is = or Enter
+  then return eval
+  else if content is + or - or * or /
+  then return operator
+  else if content is "CLEAR" or c or C
+  then return clear
+  else if content is "BACKSPACE" or "Backspace"
+  then return backspace
+}
+
+associatedValue(event) // will returns the value of the target obj {
+  // actuals only for digits and operators
+  switch event.type {
+  case click:
+    return event.target.textContent
+  esac
+  case keydown:
+    //switch event.key { 
+      //case "c":
+      //  return clear
+      //esac
+      //case "Backspace":
+      //  return backspace
+      //esac
+      //case ".":
+      //  return dot
+      //esac
+      //case "Enter" or "="
+      //  return eval
+      //esac
+      //default:
+      //  return event.key
+      //esac
+    return event.key
+    }
   esac
   }
 }
+
+updateView() {
+  display.textContent = states[currentGlobalState.currentNumer].display
+  document.querySelectorAll("button").foreach(anonf with arg btn = {
+    if associatedType(btn) contains of states[currentGlobalState.currentNumber].ignore
+    then btn.disabled = true
+    else if associatedType(btn) contains os states[currentGlobalStatte.currentNumber].reactOn
+    then btn.disabled = false
+  })
+  if firstAcc is the error msg then {
+    display.style.color = red
+    display.style.backgroundColor = black
+  }
+  else {
+    display.style.color = black
+    display.style.backgroundColoe = white
+  }
+}
+  
+input(event) {
+  if associatedType(event) contains of states[currentGlobalState.stateNumber].reactOn
+  then
+    switch associatedType(event) {
+    case digit:
+      states[currentGlobalState.stateNumber].react.onDigit(associatedValue(event)
+    esac
+    case dot:
+      states[currentGlobalState.stateNumber].react.onDot()
+    esac
+    case eval:
+      states[currentGlobalState.stateNumber].react.onEval()
+    esac
+    case operator:
+      states[currentGlobalState.stateNumber].react.onOperator(associatedValue(event))
+    esac
+    case clear:
+      states[currentGlobalState.stateNumber].react.onClear()
+    esac
+    case backspace:
+      states[currentBlobalState.stateNumber].react.onBackspace()
+    esac
+    };
+    updateView();
+  endif
+}
+
+let display = querySelector(.display)
+let buttons = querySelector(.buttons)
+let error msg = "DO NOT DIVIDE BY ZERO!"
+
+makeDisplay = { display.textContent = currentGlobalState.firstAcc }
+  
+makeButtons = {
+  // take from old version
+}
+
+let currentGlobalState {}
+  
+init = {
+  currentGlobalState.firstAcc = "0000"
+  currentGlobalState.opAcc = ""
+  currentGlobalState.secondAcc = ""
+  currentGlobalState.stateNumber = 0
+
+  makeDisplay()
+  makeButtons()
+  updateView()
+}
+
+init()
 
 buttons.addEventListener(click, input)
 document.addEvenListener(keydown, input)
