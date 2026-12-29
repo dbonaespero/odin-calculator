@@ -126,7 +126,7 @@ about transition from S4/S5 to S3 - if op is division - check if the 2nd number 
 * pseudocode #2
 we listen events
 we react on them or not
-we react if our state lets us; our state is a number; with this number associated a set of boolean vars; events which we r listen for can switch the state's number
+we react if our state lets us; our state is a number; with this number associated a set of conditions; events which we r listen for can switch the state's number
 
 #+BEGIN_SRC
 currentGlobalState {
@@ -134,25 +134,24 @@ currentGlobalState {
   opAcc,
   secondAcc,
   stateNumber,
-  haveDotInFocusedAcc,
 }
 
 S0 { // init
   ignore: [operators, dot, eval, clear, backspace,],
   reactOn: [digits,],
-  switches: switches to S1 if we get a digit from input (and appends this digit to the firstAcc),
+  switches: switches to S1 if we get a digit from input (make firstAcc empty then appends this digit to the firstAcc),
   # whenGoesToS1: gives that digit or modifies global 1stAcc var
   react: {
-    onDigit: append currentGlobalState.firstAcc (and switches to S1),
+    onDigit: make firstAcc empty then append currentGlobalState.firstAcc (and switches to S1),
   },
-  display: 0000,
+  display: firstAcc (must be 0000),
 }
 
 S1 { // accumulating the int part of the 1st acc
   ignore: [eval,],
   reactOn: [digits, dot, operator, clear, backspace],
   switches: {
-    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S0 if we get a clear from input (delete opAcc secondAcc, set firstAcc "0000"),
     switches to S0 if we get a bit of backspaces and now the firstAcc is empty (each backspace deletes the current last item of the acc),
     switches to S2 if we get a dot (and store it in firstAcc),
     switches to S3 if we get an operator (and store it in opAcc),
@@ -161,8 +160,8 @@ S1 { // accumulating the int part of the 1st acc
     onDigit: append currentGlobalState.firstAcc,
     onDot: append currentGlobalState.firstAcc (and switches to S2),
     onOperator: append currentGlobalState.opAcc (and switches to S3),
-    onClear: delete all accs (and switches to S0),
-    onBackspace: delete the last item of currentGlobalState.firstAcc (and switches to S0 if we delete the only one item from the firstAcc),
+    onClear: delete opAcc and secondAcc, set firstAcc "0000",  switches to S0,
+    onBackspace: delete the last item of currentGlobalState.firstAcc (and switches to S0 if we delete the only one item from the firstAcc; set firstAcc "0000"),
   },
   display: firstAcc,
 }
@@ -171,14 +170,14 @@ S2 { // accumulating the floating part of the 1st acc
   ignore: [dot, eval,],
   reactOn: [digit, operator, clear, backspace,],
   switches: {
-    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S0 if we get a clear from input (set firstAcc "0000", delete opAcc secondAcc),
     switches to S1 if we get a bit of backspaces and it/they deletes a dot from firstAcc (each backspace deletes the current last item of the acc),
     switches to S3 if we get an operator (and store it in oppAcc),
   },
   react: {
     onDigit: append currentGlobalState.firstAcc,
     onOperator: append currentGlobalState.opAcc (and switches to S3),
-    onClear: delete all accs (and switches to S0),
+    onClear: delete opAcc and secondAcc, set firstAcc "0000",  switches to S0,
     onBackspace: delete the last item of the firstAcc (and switches to S1 if the first acc doesnt have a dot anymore),
   },
   display: firstAcc,
@@ -188,7 +187,7 @@ S3 { // accumulated an operator and can go next or go back
   ignore: [op, dot, eval,],
   reactOn: [digit, backspace, clear,],
   switches: {
-    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S0 if we get a clear from input (set firstAcc "0000", delete opAcc secondAcc),
     switches to S1 if we get a backspace and the firstAcc doesnt contain the dot (and deletes opAcc),
     switches to S2 if we get a backspace and the firstAcc contains the dot (and deletes opAcc),
     switches to S4 if we get a number (and store it in secondAcc),
@@ -196,7 +195,7 @@ S3 { // accumulated an operator and can go next or go back
   react: {
     onDigit: append currentGlobalState.secondAcc (and switches to S4),
     onBackspace: delete opAcc (and switches to S1 if firstAcc doesnt contain the dot or switches to S2 if firstAcc contains a dot),
-    onClear: delete all accs (and switches to S0),
+    onClear: delete opAcc and secondAcc, set firstAcc "0000",  switches to S0,
   },
   display: firstAcc opAcc
 }
@@ -205,7 +204,7 @@ S4 { // accumulating the int part of the 2nd acc
   ignore: [],
   reactOn: [digit, dot, eval, operator, clear, backspace,],
   switches: {
-    switches to S0 if we get a clear from input (and deletes all accs),
+    switches to S0 if we get a clear from input (delete secondAcc opAcc, set firstAcc "0000"),
     switches to S3 if we get an operator (the 2nd operator; if 1st operator is division, Number(secondAcc) must not be 0; we have to eval (op 1st 2nd), store result in 1st, delete secondAcc, make new operator a new opAcc val),
     switches to S3 if we get a backspace and it makes the secondAcc empty (delete secondAcc),
     switches to S5 if we get a dot (and store it in secondAcc),
@@ -223,7 +222,7 @@ S4 { // accumulating the int part of the 2nd acc
       if opAcc is division and if Number(secondAcc) is 0: store the error msg in firstAcc, delete secondAcc and opAcc, switch to S6,
       else: operate and store the result in firstAcc then delete secondAcc then make that operator new opAcc then switches to S3,
     },
-    onClear: delete all accs (and switches to S0),
+    onClear: delete opAcc and secondAcc, set firstAcc "0000",  switches to S0,
     onBackspace: delete the last item of the secondAcc (and switches to S3 if we delete whole acc),
   },
   display: firstAcc opAcc secondAcc,
@@ -233,11 +232,65 @@ S5 { // accumulating the floating part of the 2nd acc
   ignore: [dot,],
   reactOn: [digit, eval, operator, clear, backspace,],
   switches: {
-    switches to S0 if we get a clear from input (and deletes all accs),
-    switches to if we get an operator (the 2nd operator; in this case, we have to eval (op 1st 2nd)
+    switches to S0 if we get a clear from input (delete opAcc secondAcc, set firstAcc "0000"),
+    switches to S3 if we get an operator (the 2nd operator; if 1st operator is division, Number(secondAcc) must not be 0; we have to eval (op 1st 2nd) then store result in 1st, delete secondAcc then make new operator a new opAcc val),
+    switches to S4 if backspaces kills a dot in secondAcc (each backspace deletes the tail of the secondAcc),
+    switches to S6 if we get an operator or an eval and current opAcc is division and Number(secondAcc) is 0 (delete opAcc secondAcc, set error msg on firstAcc) (division by zero preventing),
+    switches to S6 if we get an eval (operate, then store the result in firstAcc, delete secondAcc and opAcc),
   },
+  react: {
+    onDigit: append currentGlobalState.secondAcc,
+    onEval: {
+      if opAcc is division and if Number(secondAcc) is 0: store the error msg in firstAcc, delete secondAcc and opAcc, switch to S6,
+      else: operate (store the result in firstAcc, delete secondAcc and opAcc, switch to S6),
+    },
+    onOperator : {
+      if opAcc is division and if Number(secondAcc) is 0: store the error msg in firstAcc, delete secondAcc and opAcc, switch to S6,
+      else: operate and store the result in firstAcc then delete secondAcc then make that operator new opAcc then switches to S3,
+    },
+    onClear: delete opAcc and secondAcc, set firstAcc "0000",  switches to S0,
+    onBackspace: delete the last item of the secondAcc, switches to S4 if second acc doesnt have a dot anymore,
+  },
+  display: firstAcc opAcc secondAcc,
 }
 
-input(event)
-if
+S6 { // showing the result; we must have only firstAcc now
+  ignore: [dot, eval, operator, backspace,],
+  reactOn [digit, clear,],
+  switches: {
+    switches to S0 if we get a clear (delete opAcc secondAcc, set firstAcc "0000"),
+    switches to S1 if we get a digit (delete opAcc secondAcc, set firstAcc given digit),
+  },
+  react: {
+    onDigit: delete accs then set firstAcc given digit then switch to S1,
+    onClear: delete accs then set firstAcc "0000",
+  },
+  display: firstAcc
+}
+
+associatedWith(event) will returns the type of the input (digit, dot, eval, operator, clear, backspace)
+  
+input(event) {
+  switch event.type {
+  case click:
+    if associatedWith(event) contains of states[currentGlobalState.stateNumber].reactOn
+    then
+      switch associatedWith(event) {
+      case digit:
+        states[currentGlobalState.stateNumber].react.onDigit
+      esac
+      case dot:
+        
+      esac
+      }
+    endif
+  esac
+  case keydown:
+  esac
+  }
+}
+
+buttons.addEventListener(click, input)
+document.addEvenListener(keydown, input)
+
 #+END_SRC
