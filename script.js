@@ -25,5 +25,75 @@ function operate(op, a, b) {
     return res;
 }
 
-const State = {};
+const currentGlobalState = {};
 
+// aliases
+const digit = "digit";
+const operator = "operator";
+const dot = "dot";
+const eval = "eval";
+const clear = "clear";
+const backspace = "backspace";
+const initDisplay = "0000";
+
+const states = [
+    { // S0, init
+	ignore: [operator, dot, eval, clear, backspace,],
+	reactOn: [digit,],
+	React: {
+	    onDigit(item) { // only onDigit and onOperator should have an arg
+		currentGlobalState.firstAcc = "";
+		currentGlobalState.firstAcc.concat(item);
+		currentGlobalState.stateNumber = 1;
+	    },
+	},
+	display() { currentGlobalState.firstAcc;  },
+    },
+
+    { // S1, accumulating the int part of the 1st acc
+	ignore: [eval,],
+	reactOn: [digit, dot, operator, clear, backspace,],
+	React: {
+	    onDigit(item) {
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.concat(item);
+	    },
+	    onDot() {
+		currentGlobalState.firstAcc.concat(".");
+		currentGlobalState.stateNumber = 2;
+	    },
+	    onOperator(op) {
+		currentGlobalState.oppAcc.concat(op);
+		currentGlobalState.stateNumber = 3;
+	    },
+	    onClear() {
+		// currentGlobalState.opAcc = ""; // we have not it now, right?
+		// currentGlobalState.secondAcc = ""; // and this one, too?
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.stateNumber = 0;
+	    },
+	    onBackspace() {
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.slice(
+			0, currentGlobaState.firstAcc.length - 1
+		    );
+		if (currentGlobalState.firstAcc === "") {
+		    currentGlobalState.firstAcc = initDisplay;
+		    currentGlobalState.stateNumber = 0;
+		}
+	    },
+	},
+	display() { currentGlobalState.firstAcc;  },
+    },
+
+    { // S2, accumulating the floating part of the 1st accumulator
+	ignore: [dot, eval,],
+	reactOn: [digit, operator, clear, backspace,],
+	React: {
+	    onDigit(item) {
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.concat(item);
+	    }
+	},
+    },
+];
