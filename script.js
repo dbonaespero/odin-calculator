@@ -395,3 +395,29 @@ function associatedValue(event) { // actual only for digits and ops
 	return event.key;
     }
 }
+
+const display = document.querySelector(".display");
+
+function updateView() {
+    display.textContent = states[currentGlobalState.stateNumber].
+	display();
+    document.querySelectorAll("button").forEach(btn => {
+	if (states[currentGlobalState.stateNumber]
+	    .ignore
+	    .contains(associatedType(btn))) {
+	    btn.disabled = true;
+	}
+	else if (states[currentGlobalState.stateNumber]
+		 .reactOn
+		 .contains(associatedType(btn))) {
+	    btn.disabled = false;
+	}
+    });
+    if (currentGlobalState.firstAcc === divisionByZeroMsg) {
+	display.style.color = "red";
+	display.style.backgroundColor = "black";
+    } else {
+	display.style.color = "black";
+	display.style.backgroundColor = "white";
+    }
+}
