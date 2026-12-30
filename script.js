@@ -175,8 +175,8 @@ const states = [
 		    currentGlobalState.firstAcc =
 			operate(
 			    currentGlobalState.opAcc,
-			    currentGlobalState.firstAcc,
-			    currentGlobalState.secondAcc
+			    Number(currentGlobalState.firstAcc),
+			    Number(currentGlobalState.secondAcc)
 			);
 		    currentGlobalState.opAcc = "";
 		    currentGlobalState.secondAcc = "";
@@ -196,8 +196,8 @@ const states = [
 		    currentGlobalState.firstAcc =
 			operate(
 			    currentGlobalState.opAcc,
-			    currentGlobalState.firstAcc,
-			    currentGlobalState.secondAcc
+			    Number(currentGlobalState.firstAcc),
+			    Number(currentGlobalState.secondAcc)
 			);
 		    currentGlobalState.opAcc = op;
 		    currentGlobalState.secondAcc = "";
@@ -247,8 +247,8 @@ const states = [
 		} else {
 		    currentGlobalState.firstAcc = operate(
 			currentGlobalState.opAcc,
-			currentGlobalState.firstAcc,
-			currentGlobalState.secondAcc
+			Number(currentGlobalState.firstAcc),
+			Number(currentGlobalState.secondAcc)
 		    );
 		    currentGlobalState.opAcc = "";
 		    currentGlobalState.secondAcc = "";
@@ -267,8 +267,8 @@ const states = [
 		} else {
 		    currentGlobalState.firstAcc = operate(
 			currentGlobalState.opAcc,
-			currentGlobalState.firstAcc,
-			currentGlobalState.secondAcc
+			Number(currentGlobalState.firstAcc),
+			Number(currentGlobalState.secondAcc)
 		    );
 		    currentGlobalState.opAcc = op;
 		    currentGlobalState.secondAcc = "";
@@ -351,7 +351,7 @@ function associatedType(eventOrElem) {
     }
 
     let content;
-    switch event.type {
+    switch (event.type) {
     case "click":
 	content = event.target.textContent;
 	break;
@@ -388,7 +388,7 @@ function associatedType(eventOrElem) {
 }
 
 function associatedValue(event) { // actual only for digits and ops
-    switch event.type { // we dont need a break because we returns
+    switch (event.type) { // we dont need a break because we returns
     case "click":
 	return event.target.textContent;
     case "keydown":
@@ -396,20 +396,19 @@ function associatedValue(event) { // actual only for digits and ops
     }
 }
 
-const display = document.querySelector(".display");
-
 function updateView() {
+    const display = document.querySelector(".display");
     display.textContent = states[currentGlobalState.stateNumber].
 	display();
     document.querySelectorAll("button").forEach(btn => {
 	if (states[currentGlobalState.stateNumber]
 	    .ignore
-	    .contains(associatedType(btn))) {
+	    .includes(associatedType(btn))) {
 	    btn.disabled = true;
 	}
 	else if (states[currentGlobalState.stateNumber]
 		 .reactOn
-		 .contains(associatedType(btn))) {
+		 .includes(associatedType(btn))) {
 	    btn.disabled = false;
 	}
     });
@@ -425,7 +424,7 @@ function updateView() {
 function input(event) {
     if (states[currentGlobalState.stateNumber]
 	.reactOn
-	.contains(associatedType(event))) {
+	.includes(associatedType(event))) {
 	switch(associatedType(event)) {
 	case digit:
 	    states[currentGlobalState.stateNumber]
@@ -453,3 +452,47 @@ function input(event) {
 	updateView(); // on every non-ignored event
     }
 }
+
+const divButtons = document.querySelector(".div-buttons");
+function makeButtons() {
+    for (const symbol of [
+	"0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+	"+", "-", "*", "/",
+	"=", ".", "CLEAR", "BACKSPACE"
+    ]) {
+	const btn = document.createElement("button");
+	btn.textContent = symbol;
+	if (Boolean(Number(symbol)) || symbol === "0") {
+	    btn.classList.add("digit");
+	}
+	else if (symbol === "BACKSPACE") {
+	    btn.classList.add("backspace");
+	}
+	else if (symbol === "CLEAR") {
+	    btn.classList.add("clear");
+	}
+	else if (symbol === ".") {
+	    btn.classList.add("dot");
+	}
+	else if (symbol === "=") {
+	    btn.classList.add("eval");
+	}
+	else {
+	    btn.classList.add("operator");
+	}
+	divButtons.appendChild(btn);
+    }
+}
+
+function main() {
+    currentGlobalState.firstAcc = "0000";
+    currentGlobalState.opAcc = "";
+    currentGlobalState.secondAcc ="";
+    currentGlobalState.stateNumber = 0;
+    makeButtons();
+    updateView();
+    divButtons.addEventListener("click", input);
+    document.addEventListener("keydown", input);
+}
+
+main();
