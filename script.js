@@ -344,4 +344,54 @@ function associatedType(eventOrElem) {
     }
 
     let event;
+    if (eventOrElem.target) { // is this a element or an event?
+	event = eventOrElem;
+    } else {
+	return typeOfButton(eventOrElem);
+    }
+
+    let content;
+    switch event.type {
+    case "click":
+	content = event.target.textContent;
+	break;
+    case "keydown":
+	content = event.key;
+	break;
+    }
+    
+    if (Number.isInteger(Number(content))) {
+	return digit;
+    }
+    else if (content === ".") {
+	return dot;
+    }
+    else if (content === "=" || content === "Enter") {
+	return eval;
+    }
+    else if (
+	content === "+" ||
+	content === "-" ||
+	content === "*" ||
+	content === "/"
+    ) {
+	return operator;
+    }
+    else if (
+	content === "CLEAR" || content === "c" || content === "C"
+    ) {
+	return clear;
+    }
+    else if (content === "BACKSPACE" || content === "Backspace") {
+	return backspace;
+    }
+}
+
+function associatedValue(event) { // actual only for digits and ops
+    switch event.type { // we dont need a break because we returns
+    case "click":
+	return event.target.textContent;
+    case "keydown":
+	return event.key;
+    }
 }
