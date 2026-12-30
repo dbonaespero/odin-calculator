@@ -446,7 +446,7 @@ function input(event) {
 	    states[currentGlobalState.stateNumber].React.onClear();
 	    break;
 	case backspace:
-	    states[currentGlobalState.stateNubmer].React.onBackspace();
+	    states[currentGlobalState.stateNumber].React.onBackspace();
 	    break;
 	}
 	updateView(); // on every non-ignored event
