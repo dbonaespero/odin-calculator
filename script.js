@@ -48,7 +48,7 @@ const states = [
 		currentGlobalState.stateNumber = 1;
 	    },
 	},
-	display() { currentGlobalState.firstAcc;  },
+	display() { return currentGlobalState.firstAcc;  },
     },
 
     { // S1, accumulating the int part of the 1st acc
@@ -86,7 +86,7 @@ const states = [
 		}
 	    },
 	},
-	display() { currentGlobalState.firstAcc;  },
+	display() { return currentGlobalState.firstAcc;  },
     },
 
     { // S2, accumulating the floating part of the 1st accumulator
@@ -102,6 +102,22 @@ const states = [
 		    currentGlobalState.opAcc.concat(op);
 		currentGlobalState.stateNumber = 3;
 	    },
+	    onClear() {
+		currentGlobalState.opAcc = "";
+		currentGlobalState.secondAcc = "";
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.stateNumber = 0;
+	    },
+	    onBackspace() {
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.slice(
+			0, currentGlobalState.firstAcc.length - 1
+		    );
+		if (!(currentGlobalState.firstAcc.includes("."))) {
+		    currentGlobalState.stateNumber = 1;
+		}
+	    },
 	},
+	display() { return currentGlobalState.firstAcc; },
     },
 ];
