@@ -60,11 +60,13 @@ const states = [
 		    currentGlobalState.firstAcc.concat(item);
 	    },
 	    onDot() {
-		currentGlobalState.firstAcc.concat(".");
+		currentGlobalState.firstAcc =
+		    currentGlobalState.firstAcc.concat(".");
 		currentGlobalState.stateNumber = 2;
 	    },
 	    onOperator(op) {
-		currentGlobalState.oppAcc.concat(op);
+		currentGlobalState.opAcc =
+		    currentGlobalState.oppAcc.concat(op);
 		currentGlobalState.stateNumber = 3;
 	    },
 	    onClear() {
@@ -94,7 +96,12 @@ const states = [
 	    onDigit(item) {
 		currentGlobalState.firstAcc =
 		    currentGlobalState.firstAcc.concat(item);
-	    }
+	    },
+	    onOperator(op) {
+		currentGlobalState.opAcc =
+		    currentGlobalState.opAcc.concat(op);
+		currentGlobalState.stateNumber = 3;
+	    },
 	},
     },
 ];
