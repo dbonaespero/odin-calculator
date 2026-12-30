@@ -421,3 +421,35 @@ function updateView() {
 	display.style.backgroundColor = "white";
     }
 }
+
+function input(event) {
+    if (states[currentGlobalState.stateNumber]
+	.reactOn
+	.contains(associatedType(event))) {
+	switch(associatedType(event)) {
+	case digit:
+	    states[currentGlobalState.stateNumber]
+		.React
+		.onDigit(associatedValue(event));
+	    break;
+	case dot:
+	    states[currentGlobalState.stateNumber].React.onDot();
+	    break;
+	case eval:
+	    states[currentGlobalState.stateNumber].React.onEval();
+	    break;
+	case operator:
+	    states[currentGlobalState.stateNumber]
+		.React
+		.onOperator(associatedValue(event));
+	    break;
+	case clear:
+	    states[currentGlobalState.stateNumber].React.onClear();
+	    break;
+	case backspace:
+	    states[currentGlobalState.stateNubmer].React.onBackspace();
+	    break;
+	}
+	updateView(); // on every non-ignored event
+    }
+}
