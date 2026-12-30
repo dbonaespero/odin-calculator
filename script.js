@@ -35,6 +35,7 @@ const eval = "eval";
 const clear = "clear";
 const backspace = "backspace";
 const initDisplay = "0000";
+const divisionByZeroMsg = "DO NOT DIVIDE BY ZERO!";
 
 const states = [
     { // S0, init
@@ -65,8 +66,7 @@ const states = [
 		currentGlobalState.stateNumber = 2;
 	    },
 	    onOperator(op) {
-		currentGlobalState.opAcc =
-		    currentGlobalState.oppAcc.concat(op);
+		currentGlobalState.opAcc = op;
 		currentGlobalState.stateNumber = 3;
 	    },
 	    onClear() {
@@ -98,8 +98,7 @@ const states = [
 		    currentGlobalState.firstAcc.concat(item);
 	    },
 	    onOperator(op) {
-		currentGlobalState.opAcc =
-		    currentGlobalState.opAcc.concat(op);
+		currentGlobalState.opAcc = op;
 		currentGlobalState.stateNumber = 3;
 	    },
 	    onClear() {
@@ -120,4 +119,229 @@ const states = [
 	},
 	display() { return currentGlobalState.firstAcc; },
     },
+
+    { // S3, operator accumulated
+	ignore: [operator, dot, eval,],
+	reactOn: [digit, backspace, clear,],
+	React: {
+	    onDigit(item) {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.concat(item);
+		currentGlobalState.stateNumber = 4;
+	    },
+	    onBackspace() {
+		currentGlobalState.opAcc = "";
+		if (currentGlobalState.firstAcc.includes(".")) {
+		    currentGlobalState.stateNumber = 2;
+		} else {
+		    currentGlobalState.stateNumber = 1;
+		}
+	    },
+	    onClear() {
+		currentGlobalState.opAcc = "";
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.stateNumber = 0;
+	    },
+	},
+	display() {
+	    return `${currentGlobalState.firstAcc} ` +
+		`${currentGlobalState.opAcc}`;
+	},
+    },
+
+    { // S4, accumulating the int part of the 2nd acc
+	ignore: [],
+	reactOn: [digit, dot, eval, operator, clear, backspace,],
+	React: {
+	    onDigit(item) {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.concat(item);
+	    },
+	    onDot() {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.concat(".");
+		currentGlobalState.stateNumber = 5;
+	    },
+	    onEval() {
+		if (
+		    (currentGlobalState.opAcc === "/") &&
+			(Number(currentGlobalState.secondAcc) === 0
+			)) {
+		    currentGlobalState.firstAcc = divisionByZeroMsg;
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		} else {
+		    currentGlobalState.firstAcc =
+			operate(
+			    currentGlobalState.opAcc,
+			    currentGlobalState.firstAcc,
+			    currentGlobalState.secondAcc
+			);
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		}
+	    },
+	    onOperator(op) {
+		if (
+		    (currentGlobalState.opAcc = "/") &&
+			(Number(currentGlobalState.secondAcc) === 0
+			)) {
+		    currentGlobalState.firstAcc = divisionByZeroMsg;
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		} else { // continue in S3 cause 2nd op incoming
+		    currentGlobalState.firstAcc =
+			operate(
+			    currentGlobalState.opAcc,
+			    currentGlobalState.firstAcc,
+			    currentGlobalState.secondAcc
+			);
+		    currentGlobalState.opAcc = op;
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 3;
+		}
+	    },
+	    onClear() {
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.opAcc = "";
+		currentGlobalState.secondAcc = "";
+		currentGlobalState.stateNumber = 0;
+	    },
+	    onBackspace() {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.slice(
+			0, currentGlobalState.secondAcc.length - 1
+		    );
+		if (currentGlobalState.secondAcc === "") {
+		    currentGlobalState.stateNumber = 3;
+		}
+	    },
+	},
+	display() {
+	    return `${currentGlobalState.firstAcc} ` +
+		`${currentGlobalState.opAcc} ` +
+		`${currentGlobalState.secondAcc}`;
+	},
+    },
+
+    { // S5, accumulating the floating part of the 2nd acc
+	ignore: [dot,],
+	reactOn: [digit, eval, operator, clear, backspace,],
+	React: {
+	    onDigit(item) {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.concat(item);
+	    },
+	    onEval() {
+		if (
+		    (currentGlobalState.opAcc === "/") &&
+			(Number(currentGlobalState.secondAcc) === 0
+			)) {
+		    currentGlobalState.firstAcc = divisionByZeroMsg;
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		} else {
+		    currentGlobalState.firstAcc = operate(
+			currentGlobalState.opAcc,
+			currentGlobalState.firstAcc,
+			currentGlobalState.secondAcc
+		    );
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		}
+	    },
+	    onOperator(op) {
+		if (
+		    (currentGlobalState.opAcc === "/") &&
+			(Number(currentGlobalState.secondAcc) === 0
+			)) {
+		    currentGlobalState.firstAcc = dibisionByZeroMsg;
+		    currentGlobalState.opAcc = "";
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 6;
+		} else {
+		    currentGlobalState.firstAcc = operate(
+			currentGlobalState.opAcc,
+			currentGlobalState.firstAcc,
+			currentGlobalState.secondAcc
+		    );
+		    currentGlobalState.opAcc = op;
+		    currentGlobalState.secondAcc = "";
+		    currentGlobalState.stateNumber = 3;
+		}
+	    },
+	    onClear() {
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.opAcc = "";
+		currentGlobalState.secondAcc = "";
+		currentGlobalState.stateNumber = 0;
+	    },
+	    onBackspace() {
+		currentGlobalState.secondAcc =
+		    currentGlobalState.secondAcc.slice(
+			0, currentGlobalState.secondAcc.length - 1
+		    );
+		if (!(currentGlobalState.secondAcc.includes("."))) {
+		    currentGlobalState.stateNumber = 4;
+		} 
+	    },
+	},
+	display() {
+	    return `${currentGlobalState.firstAcc} ` +
+		`${currentGlobalState.opAcc} ` +
+		`${currentGlobalState.secondAcc}`;
+	},
+    },
+
+    { // S6, showing the result, which stores in firstAcc
+	ignore: [dot, eval, operator, backspace,],
+	reactOn: [digit, clear,],
+	React: {
+	    onDigit(item) { // begin new iteration
+		currentGlobalState.firstAcc = item;
+		currentGlobalState.opAcc = "";
+		currentGlobalState.secondAcc = "";
+		currentGlobalState.stateNumber = 1;
+	    },
+	    onClear() {
+		currentGlobalState.firstAcc = initDisplay;
+		currentGlobalState.opAcc = "";
+		currentGlobalState.secondAcc = "";
+		currentGlobalState.stateNumber = 0;
+	    },
+	},
+	display() {
+	    return currentGlobalState.firstAcc;
+	},
+    },
 ];
+
+function associatedType(eventOrElem) {
+    function typeOfButton(button) {
+	if (button.classList.contains("digit")) {
+	    return digit;
+	}
+	else if (button.classList.contains("dot")) {
+	    return dot;
+	}
+	else if (button.classList.contains("eval")) {
+	    return eval;
+	}
+	else if (button.classList.contains("operator")) {
+	    return operator;
+	}
+	else if (button.classList.contains("clear")) {
+	    return clear;
+	}
+	else if (button.classList.contains("backspace")) {
+	    return backspace;
+	}
+    }
+
+    let event;
+}
