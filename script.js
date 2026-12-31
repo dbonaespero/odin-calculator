@@ -260,7 +260,7 @@ const states = [
 		    (currentGlobalState.opAcc === "/") &&
 			(Number(currentGlobalState.secondAcc) === 0
 			)) {
-		    currentGlobalState.firstAcc = dibisionByZeroMsg;
+		    currentGlobalState.firstAcc = divisionByZeroMsg;
 		    currentGlobalState.opAcc = "";
 		    currentGlobalState.secondAcc = "";
 		    currentGlobalState.stateNumber = 6;
