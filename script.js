@@ -366,7 +366,7 @@ function associatedType(eventOrElem) {
     else if (content === ".") {
 	return dot;
     }
-    else if (content === "=") {
+    else if (content === "=" || content === "Enter") {
 	return eval;
     }
     else if (
@@ -435,9 +435,11 @@ function input(event) {
 	    states[currentGlobalState.stateNumber].React.onDot();
 	    break;
 	case eval:
+	    event.preventDefault();
 	    states[currentGlobalState.stateNumber].React.onEval();
 	    break;
 	case operator:
+	    event.preventDefault();
 	    states[currentGlobalState.stateNumber]
 		.React
 		.onOperator(associatedValue(event));
