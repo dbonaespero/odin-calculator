@@ -185,7 +185,7 @@ const states = [
 	    },
 	    onOperator(op) {
 		if (
-		    (currentGlobalState.opAcc = "/") &&
+		    (currentGlobalState.opAcc === "/") &&
 			(Number(currentGlobalState.secondAcc) === 0
 			)) {
 		    currentGlobalState.firstAcc = divisionByZeroMsg;
