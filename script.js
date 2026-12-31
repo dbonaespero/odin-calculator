@@ -360,7 +360,7 @@ function associatedType(eventOrElem) {
 	break;
     }
     
-    if (Number.isInteger(Number(content))) {
+    if (Number.isInteger(Number(content)) && content !== " ") {
 	return digit;
     }
     else if (content === ".") {
