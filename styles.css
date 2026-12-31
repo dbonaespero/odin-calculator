@@ -15,6 +15,7 @@ body {
     display: flex;
     flex-flow: column wrap;
     align-items: center;
+    padding: 12px;
 }
 
 .help-info {
