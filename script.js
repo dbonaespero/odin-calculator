@@ -366,7 +366,7 @@ function associatedType(eventOrElem) {
     else if (content === ".") {
 	return dot;
     }
-    else if (content === "=" || content === "Enter") {
+    else if (content === "=") {
 	return eval;
     }
     else if (
