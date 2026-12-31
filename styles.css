@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+    font-size: 48px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main {
+    margin: 100px;
+    border: black solid 3px;
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+}
+
+.help-info {
+    justify-self: center;
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+}
+
+.display {
+    border: grey solid 1px;
+    padding: 12px;
+    margin: 12px;
+}
